@@ -1,0 +1,505 @@
+:root {
+    --color-base: #1c1c1c;
+    /* Negro/Gris Carbón para fondo */
+    --color-acento: #ff4500;
+    /* Naranja/Rojo Vibrante para CTAs */
+    --color-texto: #ffffff;
+    /* Texto Blanco */
+    --color-secundario: #a9a9a9;
+    /* Gris para texto menos importante */
+    --color-card-bg: #2a2a2a;
+    /* Fondo de Tarjeta */
+    --font-principal: 'Montserrat', sans-serif;
+    --font-secundaria: 'Roboto', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-secundaria);
+    background-color: var(--color-base);
+    color: var(--color-texto);
+    line-height: 1.6;
+    padding-top: 65px;
+}
+
+a {
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+/* -------------------- NAV BAR -------------------- */
+header {
+    background-color: rgba(28, 28, 28, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.logo {
+    font-family: var(--font-principal);
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--color-acento);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    padding: 5px 10px;
+    transition: color 0.3s;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--color-acento);
+}
+
+.nav-login {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-socio {
+    background-color: var(--color-acento);
+    color: var(--color-texto);
+}
+
+.btn-socio:hover {
+    background-color: #e63900;
+}
+
+.btn-staff {
+    background-color: var(--color-base);
+    color: var(--color-acento);
+    border: 2px solid var(--color-acento);
+}
+
+.btn-staff:hover {
+    background-color: var(--color-acento);
+    color: var(--color-base);
+}
+
+/* -------------------- SECCIONES GENERALES -------------------- */
+section {
+    padding: 80px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    font-family: var(--font-principal);
+    font-size: 2.5em;
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--color-texto);
+    text-transform: uppercase;
+}
+
+/* -------------------- HERO / CARRUSEL (DYNAMIC) -------------------- */
+.hero {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    z-index: 5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+}
+
+.hero h1 {
+    font-family: var(--font-principal);
+    font-size: 4em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    color: var(--color-secundario);
+}
+
+.btn-cta-principal {
+    background-color: var(--color-acento);
+    color: var(--color-texto);
+    font-size: 1.2em;
+    padding: 15px 35px;
+    text-transform: uppercase;
+    border-radius: 5px;
+}
+
+.btn-cta-principal:hover {
+    background-color: #e63900;
+}
+
+/* -------------------- SECCIÓN SERVICIOS -------------------- */
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.servicio-card {
+    background-color: var(--color-card-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+
+.servicio-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+
+.servicio-imagen {
+    width: 100%;
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    border-bottom: 3px solid var(--color-acento);
+}
+
+.servicio-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.servicio-content h3 {
+    font-family: var(--font-principal);
+    font-size: 1.5em;
+    color: var(--color-acento);
+    margin-bottom: 10px;
+}
+
+.servicio-content p {
+    color: var(--color-secundario);
+    margin-bottom: 20px;
+}
+
+.btn-detalle {
+    background-color: var(--color-acento);
+    color: var(--color-texto);
+    padding: 10px 20px;
+    font-weight: bold;
+    display: inline-block;
+    border-radius: 5px;
+    text-transform: uppercase;
+}
+
+.btn-detalle:hover {
+    background-color: #e63900;
+}
+
+/* Estilo específico para Clase Personalizada */
+.personalizada-card {
+    grid-column: 1 / -1;
+    background-color: #383838;
+    display: flex;
+    flex-direction: row;
+    text-align: left;
+    border: 2px solid var(--color-acento);
+}
+
+.personalizada-card .servicio-content {
+    padding: 30px;
+    flex: 1;
+}
+
+.profesor-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+.profesor-list li {
+    color: var(--color-texto);
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+.btn-consultar-precio {
+    background-color: var(--color-texto);
+    color: var(--color-base);
+    margin-top: 20px;
+    font-size: 1.1em;
+}
+
+.btn-consultar-precio:hover {
+    background-color: #ccc;
+}
+
+/* -------------------- FOOTER -------------------- */
+footer {
+    background-color: #111;
+    padding: 50px 5%;
+    color: var(--color-secundario);
+    border-top: 3px solid var(--color-acento);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-section h4 {
+    font-family: var(--font-principal);
+    font-size: 1.2em;
+    margin-bottom: 15px;
+    color: var(--color-texto);
+}
+
+.footer-contact p,
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links a:hover {
+    color: var(--color-acento);
+}
+
+.social-icons a {
+    font-size: 1.5em;
+    margin-right: 15px;
+    transition: color 0.3s;
+}
+
+.social-icons a:hover {
+    color: var(--color-acento);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+    font-size: 0.9em;
+}
+
+/* -------------------- HORARIOS -------------------- */
+.horarios-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+}
+
+.horarios-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.horarios-table th,
+.horarios-table td {
+    padding: 15px 10px;
+    border: 1px solid #333;
+    color: var(--color-texto);
+}
+
+.horarios-table th {
+    background-color: var(--color-acento);
+    color: var(--color-base);
+    font-family: var(--font-principal);
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.horarios-table td {
+    background-color: #2a2a2a;
+    font-size: 0.9em;
+}
+
+.horarios-table tr:hover td {
+    background-color: #333;
+}
+
+.clase-crossfit {
+    background-color: rgba(255, 69, 0, 0.2);
+    border-left: 3px solid var(--color-acento);
+}
+
+.clase-hiit {
+    background-color: rgba(0, 191, 255, 0.2);
+    border-left: 3px solid #00bfff;
+}
+
+.clase-boxeo {
+    background-color: rgba(144, 238, 144, 0.2);
+    border-left: 3px solid #90ee90;
+}
+
+.clase-funcional {
+    background-color: rgba(255, 255, 0, 0.2);
+    border-left: 3px solid #ffff00;
+}
+
+.horario-liberado {
+    color: var(--color-secundario);
+}
+
+.horario-general-info {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 15px;
+    border: 1px dashed #444;
+    display: inline-block;
+    background-color: #1e1e1e;
+    border-radius: 5px;
+}
+
+.servicio-precio {
+    color: var(--color-acento);
+    font-size: 1.5em;
+    font-weight: 700;
+    margin-top: 10px;
+    margin-bottom: 15px;
+}
+
+.servicio-precio span {
+    font-size: 0.7em;
+    font-weight: 400;
+    color: var(--color-secundario);
+}
+
+.profesor-avatars {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.profesor-avatar-item {
+    text-align: center;
+    flex-basis: 30%;
+    min-width: 100px;
+}
+
+.profesor-avatar-item img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--color-secundario);
+    transition: border-color 0.3s ease;
+}
+
+.profesor-avatar-item img:hover {
+    border-color: var(--color-acento);
+}
+
+.profesor-avatar-item p {
+    margin-top: 8px;
+    font-size: 0.9em;
+    color: var(--color-texto);
+    line-height: 1.2;
+}
+
+.profesor-avatar-item .especialidad {
+    font-size: 0.8em;
+    color: var(--color-secundario);
+}
+
+/* -------------------- Responsive Design -------------------- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .hero p {
+        font-size: 1.2em;
+    }
+
+    .personalizada-card {
+        flex-direction: column;
+    }
+
+    .profesor-list {
+        margin-bottom: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-description {
+        grid-column: span 2;
+    }
+}

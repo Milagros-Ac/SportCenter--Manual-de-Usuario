@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPORT CENTER ADMIN - Sistema de Gestión Completo</title>
+
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/ux-improvements.css" />
+
+    <!-- Tailwind (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Bibliotecas -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+</head>
+
+<body class="min-h-screen bg-gray-100">
+
+    <!-- Header Superior (Fijo) -->
+    <header class="header-bg fixed w-full top-0 z-[1000] shadow-md h-[65px]">
+        <nav class="flex justify-between items-center h-full px-4 sm:px-8">
+            <div class="flex items-center">
+                <!-- Botón de Menú para móvil -->
+                <button id="menu-toggle" class="md:hidden text-white mr-4" aria-label="Abrir menú">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+
+                <span class="logo text-xl sm:text-2xl font-bold tracking-wider flex items-center text-white">
+                    <i data-lucide="dumbbell" class="w-6 h-6 mr-2 text-[#ff4500]"></i>
+                    <a href="#" class="text-[#ff4500]">SPORT CENTER ADMIN</a>
+                </span>
+            </div>
+
+            <!-- Buscador Global -->
+            <div id="global-search-container" class="hidden md:block relative mx-4 flex-1 max-w-md">
+                <div class="relative">
+                    <input type="text" id="global-search-input" placeholder="Buscar socio, clase o staff (Ctrl + K)"
+                        class="w-full bg-gray-700 text-white border-none rounded-lg py-2 pl-10 pr-4 focus:ring-2 focus:ring-[#ff4500] placeholder-gray-400" />
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div id="global-search-results"
+                    class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-xl z-50 max-h-96 overflow-y-auto">
+                    <!-- Resultados se inyectarán por JS -->
+                </div>
+            </div>
+
+            <!-- Información de Usuario y Salir -->
+            <div class="flex items-center space-x-3 sm:space-x-4">
+                <p class="text-white text-sm hidden sm:block">Hola, Administrador</p>
+                <button id="btn-logout"
+                    class="bg-transparent text-white border border-white px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-[#ff4500] hover:border-[#ff4500]">
+                    <i data-lucide="log-out" class="w-4 h-4 inline-block align-middle mr-1"></i>
+                    Salir
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dashboard-container flex pt-[65px]">
+
+        <!-- Sidebar de Navegación -->
+        <aside id="sidebar"
+            class="sidebar-bg w-[250px] pt-4 md:w-[250px] transition-transform duration-300 ease-in-out md:sticky md:top-[65px] md:h-[calc(100vh-65px)] md:translate-x-0 z-30 transform -translate-x-full">
+            <nav class="sidebar-nav list-none p-0" id="nav-list" aria-label="Navegación principal">
+                <a href="#" class="nav-active flex items-center p-3 text-sm rounded-none" data-view="dashboard">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="members">
+                    <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+                    Miembros y Membresías
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="classes">
+                    <i data-lucide="calendar-check" class="w-5 h-5 mr-3"></i>
+                    Clases y Horarios
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="finance">
+                    <i data-lucide="dollar-sign" class="w-5 h-5 mr-3"></i>
+                    Facturación y Pagos
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="staff">
+                    <i data-lucide="briefcase" class="w-5 h-5 mr-3"></i>
+                    Staff y Profesores
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="reports">
+                    <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
+                    Reportes
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="settings">
+                    <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                    Ajustes
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="manual">
+                    <i data-lucide="book-open" class="w-5 h-5 mr-3"></i>
+                    Manual de Usuario
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="inventory">
+                    <i data-lucide="box" class="w-5 h-5 mr-3"></i>
+                    Inventario
+                </a>
+                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="crm">
+                    <i data-lucide="megaphone" class="w-5 h-5 mr-3"></i>
+                    Marketing & CRM
+                </a>
+            </nav>
+            <!-- Manual QR Section -->
+            <div class="p-4 border-t border-gray-700 mt-auto">
+                <div class="bg-gray-800 rounded-lg p-3 text-center">
+                    <p class="text-[10px] font-bold text-gray-400 mb-2 uppercase">Manual de Usuario</p>
+                    <div id="qrcode-manual-staff" class="flex justify-center mb-2 bg-white p-1 rounded"></div>
+                    <a href="https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md" target="_blank"
+                        class="text-[10px] text-[#ff4500] hover:underline">Ver en GitHub</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal Dinámico -->
+        <main id="main-content" class="main-content flex-1 space-y-8 p-6">
+
+            <!-- 1. VISTA DASHBOARD (Por defecto) -->
+            <section id="view-dashboard" class="space-y-8">
+                <!-- 1.1. CONTROL DE ACCESO (CHECK-IN) -->
+                <div class="content-card p-6 md:p-8 border-t-4 border-[#ff4500]">
+                    <h2 class="section-title">CONTROL DE ACCESO (CHECK-IN)</h2>
+
+                    <div class="space-y-4">
+                        <h3 class="text-[#ff4500] text-lg font-medium text-center">Check-in Rápido por ID / DNI / QR
+                        </h3>
+                        <div
+                            class="flex flex-col sm:flex-row items-stretch sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 max-w-2xl mx-auto">
+                            <input type="text" placeholder="ID, DNI o QR Code" id="checkin-input"
+                                class="flex-1 min-w-0 px-4 py-3 rounded-lg text-base"
+                                aria-label="ID o DNI para Check-in" />
+
+                            <button id="btn-checkin"
+                                class="btn-primary flex items-center justify-center px-6 py-3 font-bold rounded-lg uppercase text-sm hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#ff4500] focus:ring-offset-2">
+                                <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i>
+                                CHECK-IN
+                            </button>
+
+                            <button id="btn-qr-scan"
+                                class="btn-qr flex items-center justify-center px-4 py-3 font-bold rounded-lg uppercase text-sm focus:outline-none focus:ring-2 focus:ring-[#888888] focus:ring-offset-2"
+                                aria-label="Escanear QR">
+                                <i data-lucide="qr-code" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.2. MÉTRICAS CLAVE (KPIs) -->
+                <div class="space-y-4">
+                    <h2 class="section-title">MÉTRICAS CLAVE</h2>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                        <div class="metric-card content-card p-4 md:p-6">
+                            <div class="text-4xl md:text-5xl font-extrabold text-[#ff4500]">452</div>
+                            <i data-lucide="users" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
+                            <p class="text-sm font-medium text-[#888888] uppercase mt-1">SOCIOS ACTIVOS</p>
+                        </div>
+
+                        <div class="metric-card morosos content-card p-4 md:p-6">
+                            <div class="text-4xl md:text-5xl font-extrabold text-[#e74c3c]">35</div>
+                            <i data-lucide="user-x" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
+                            <p class="text-sm font-medium text-[#888888] uppercase mt-1">CLIENTES MOROSOS</p>
+                        </div>
+
+                        <div class="metric-card content-card p-4 md:p-6 border-l-[#2c3e50]">
+                            <div class="text-4xl md:text-5xl font-extrabold text-[#333333]">124</div>
+                            <i data-lucide="calendar" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
+                            <p class="text-sm font-medium text-[#888888] uppercase mt-1">RESERVAS HOY</p>
+                        </div>
+
+                        <div class="metric-card nuevos content-card p-4 md:p-6">
+                            <div class="text-4xl md:text-5xl font-extrabold text-[#27ae60]">24</div>
+                            <i data-lucide="user-plus" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
+                            <p class="text-sm font-medium text-[#888888] uppercase mt-1">NUEVOS SOCIOS (MES)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1.3. RENDIMIENTO Y OPERACIONES (Gráficos Simulados) -->
+                <div class="space-y-4">
+                    <h2 class="section-title">RENDIMIENTO Y OPERACIONES</h2>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
+                        <div class="content-card">
+                            <h3 class="text-lg font-semibold mb-4 text-[#333333]">Tendencia de Ingresos Mensuales</h3>
+                            <div class="chart-mock-area">
+                                <canvas id="chart-income" aria-label="Gráfico de ingresos" role="img"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <h3 class="text-lg font-semibold mb-4 text-[#333333]">Distribución de Membresías</h3>
+                            <div class="chart-mock-area">
+                                <canvas id="chart-memberships" aria-label="Gráfico de membresías" role="img"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. VISTA GESTIÓN DE MIEMBROS Y MEMBRESÍAS -->
+            <section id="view-members" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">GESTIÓN DE MIEMBROS Y MEMBRESÍAS</h2>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <input type="text" id="search-socios" placeholder="Buscar Miembro por Nombre, DNI o ID..."
+                        class="flex-1 max-w-md px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff4500]" />
+                    <button id="btn-add-socio" class="btn-primary flex items-center px-4 py-2 rounded-lg font-bold">
+                        <i data-lucide="user-plus" class="w-5 h-5 mr-2"></i>
+                        Nuevo Miembro
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Listado de Socios</h3>
+                    <div id="socios-list" class="space-y-4">
+                        <p class="text-center text-gray-500">Cargando socios...</p>
+                    </div>
+                </div>
+
+                <div class="content-card mt-8">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold text-[#2c3e50]">Asignar Membresía a Socio</h3>
+                    </div>
+
+                    <form id="form-asignar-membresia" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Socio</label>
+                                <select id="membresia-socio" class="w-full border p-2 rounded" required>
+                                    <option value="">Seleccionar socio...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Membresía</label>
+                                <select id="membresia-tipo" class="w-full border p-2 rounded" required>
+                                    <option value="">Seleccionar membresía...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Inicio</label>
+                                <input type="date" id="membresia-fecha-inicio" class="w-full border p-2 rounded"
+                                    required />
+                            </div>
+
+                            <div class="flex items-end">
+                                <button type="submit" class="btn-primary px-6 py-2 rounded-lg font-bold w-full">Asignar
+                                    Membresía</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="content-card mt-8">
+                    <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Membresías Activas</h3>
+                    <div id="membresias-list" class="space-y-3">
+                        <p class="text-center text-gray-500">Cargando membresías...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. VISTA GESTIÓN DE CLASES Y HORARIOS -->
+            <section id="view-classes" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">GESTIÓN DE CLASES Y HORARIOS</h2>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <input type="text" id="search-clases" placeholder="Buscar clase por nombre o instructor..."
+                        class="flex-1 max-w-md px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff4500]" />
+                    <button id="btn-add-clase" class="btn-primary flex items-center px-4 py-2 rounded-lg font-bold">
+                        <i data-lucide="plus-circle" class="w-5 h-5 mr-2"></i>
+                        Crear Nueva Clase
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <div id="clases-list" class="space-y-3">
+                        <p class="text-center text-gray-500">Cargando clases...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. VISTA FACTURACIÓN Y PAGOS -->
+            <section id="view-finance" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">FACTURACIÓN Y PAGOS</h2>
+
+                <div class="content-card">
+                    <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Registrar Pago</h3>
+
+                    <form id="form-pago" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Socio</label>
+                                <select id="pago-socio" class="w-full border p-2 rounded" required>
+                                    <option value="">Seleccionar socio...</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Monto</label>
+                                <input type="number" id="pago-monto" step="0.01" placeholder="0.00"
+                                    class="w-full border p-2 rounded" required />
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Fecha de Pago</label>
+                                <input type="date" id="pago-fecha" class="w-full border p-2 rounded" required />
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Método de Pago</label>
+                                <select id="pago-metodo" class="w-full border p-2 rounded" required>
+                                    <option value="Efectivo">Efectivo</option>
+                                    <option value="Tarjeta">Tarjeta</option>
+                                    <option value="Transferencia">Transferencia</option>
+                                </select>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Concepto</label>
+                                <input type="text" id="pago-concepto" placeholder="Ej: Pago mensualidad CrossFit"
+                                    class="w-full border p-2 rounded" />
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <button type="submit" class="btn-primary px-6 py-2 rounded-lg font-bold">Registrar
+                                    Pago</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="content-card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-semibold text-[#2c3e50]">Historial de Pagos</h3>
+                        <div class="flex gap-2">
+                            <button id="btn-export-pagos" class="btn-primary px-3 py-2 rounded-lg font-bold text-sm">
+                                <i data-lucide="file-down" class="w-4 h-4 mr-1 inline"></i> Exportar
+                            </button>
+                            <input type="text" id="search-pagos" placeholder="Buscar por socio..."
+                                class="px-4 py-2 border rounded-lg" />
+                        </div>
+                    </div>
+
+                    <div id="pagos-list" class="space-y-3">
+                        <p class="text-center text-gray-500">Cargando pagos...</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="content-card">
+                        <h4 class="font-semibold text-gray-700 mb-2">Total Recaudado</h4>
+                        <p id="total-recaudado" class="text-3xl font-bold text-[#ff4500]">$0.00</p>
+                    </div>
+                    <div class="content-card">
+                        <h4 class="font-semibold text-gray-700 mb-2">Pagos Este Mes</h4>
+                        <p id="pagos-mes" class="text-3xl font-bold text-[#2c3e50]">0</p>
+                    </div>
+                    <div class="content-card">
+                        <h4 class="font-semibold text-gray-700 mb-2">Método Más Usado</h4>
+                        <p id="metodo-popular" class="text-3xl font-bold text-[#27ae60]">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. VISTA GESTIÓN DE STAFF Y PROFESORES -->
+            <section id="view-staff" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">GESTIÓN DE STAFF Y PROFESORES</h2>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <input type="text" id="search-entrenadores" placeholder="Buscar Instructor/Empleado..."
+                        class="flex-1 max-w-md px-4 py-2 border rounded-lg focus:ring-2 focus:ring-[#ff4500]" />
+                    <button id="btn-add-entrenador"
+                        class="btn-primary flex items-center px-4 py-2 rounded-lg font-bold">
+                        <i data-lucide="plus" class="w-5 h-5 mr-2"></i>
+                        Añadir Staff
+                    </button>
+                </div>
+
+                <div class="content-card">
+                    <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Listado de Empleados</h3>
+                    <div id="entrenadores-list" class="space-y-3">
+                        <p class="text-center text-gray-500">Cargando staff...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. VISTA INVENTARIO -->
+            <section id="view-inventory" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">GESTIÓN DE INVENTARIO</h2>
+                <div class="flex justify-between items-center mb-4">
+                    <button id="btn-add-inventory" class="btn-primary flex items-center px-4 py-2 rounded-lg font-bold">
+                        <i data-lucide="plus" class="w-5 h-5 mr-2"></i> Añadir Equipo
+                    </button>
+                    <input type="text" id="search-inventory" placeholder="Buscar equipo..."
+                        class="px-4 py-2 border rounded-lg" />
+                </div>
+                <div id="inventory-list" class="space-y-3">
+                    <p class="text-center text-gray-500">Cargando inventario...</p>
+                </div>
+            </section>
+
+            <!-- 7. VISTA REPORTES -->
+            <section id="view-reports" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">GENERACIÓN DE REPORTES</h2>
+
+                <div class="content-card mb-6">
+                    <h3 class="text-lg font-semibold mb-4 text-[#2c3e50]">Filtros de Reporte</h3>
+                    <div class="flex flex-col md:flex-row gap-4 items-end">
+                        <div class="w-full md:w-auto">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Fecha Inicio</label>
+                            <input type="date" id="report-date-start" class="w-full border p-2 rounded" />
+                        </div>
+                        <div class="w-full md:w-auto">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Fecha Fin</label>
+                            <input type="date" id="report-date-end" class="w-full border p-2 rounded" />
+                        </div>
+                        <div class="flex gap-2 w-full md:w-auto">
+                            <button id="btn-filter-reports"
+                                class="btn-primary px-4 py-2 rounded-lg font-bold text-sm flex-1 md:flex-none">
+                                <i data-lucide="filter" class="w-4 h-4 inline mr-1"></i> Filtrar
+                            </button>
+                            <button id="btn-clear-filters"
+                                class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-bold text-sm flex-1 md:flex-none hover:bg-gray-300">
+                                Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Asistencia y Ocupación</h3>
+                        <div class="h-64 mb-4">
+                            <canvas id="chart-attendance"></canvas>
+                        </div>
+                        <button id="btn-report-attendance"
+                            class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 mr-2"></i>
+                            Generar Reporte PDF
+                        </button>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Desempeño del Staff</h3>
+                        <div class="h-64 mb-4">
+                            <canvas id="chart-staff"></canvas>
+                        </div>
+                        <button id="btn-report-staff" class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                            <i data-lucide="clipboard-check" class="w-4 h-4 mr-2"></i>
+                            Generar Reporte PDF
+                        </button>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Estado de Membresías</h3>
+                        <div class="h-64 mb-4">
+                            <canvas id="chart-delinquency"></canvas>
+                        </div>
+                        <button id="btn-report-delinquency"
+                            class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                            <i data-lucide="pie-chart" class="w-4 h-4 mr-2"></i>
+                            Generar Reporte PDF
+                        </button>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Ingresos Financieros</h3>
+                        <div class="h-64 mb-4">
+                            <canvas id="chart-financial"></canvas>
+                        </div>
+                        <button id="btn-report-financial"
+                            class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                            <i data-lucide="dollar-sign" class="w-4 h-4 mr-2"></i>
+                            Generar Reporte PDF
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. VISTA MARKETING & CRM -->
+            <section id="view-crm" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">MARKETING Y CRM</h2>
+
+                <!-- CRM Tabs -->
+                <div class="flex border-b border-gray-200 mb-6">
+                    <button id="btn-tab-templates"
+                        class="py-2 px-4 font-medium text-[#ff4500] border-b-2 border-[#ff4500]">
+                        Plantillas
+                    </button>
+                    <button id="btn-tab-campaigns" class="py-2 px-4 font-medium text-gray-500 hover:text-[#ff4500]">
+                        Nueva Campaña
+                    </button>
+                    <button id="btn-tab-history" class="py-2 px-4 font-medium text-gray-500 hover:text-[#ff4500]">
+                        Historial
+                    </button>
+                </div>
+
+                <!-- Tab: Plantillas -->
+                <div id="crm-tab-templates" class="space-y-6">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold text-[#2c3e50]">Mis Plantillas</h3>
+                        <button id="btn-add-template" class="btn-primary px-4 py-2 rounded-lg font-bold text-sm">
+                            <i data-lucide="plus" class="w-4 h-4 inline mr-1"></i> Nueva Plantilla
+                        </button>
+                    </div>
+                    <div id="templates-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Templates injected here -->
+                    </div>
+                </div>
+
+                <!-- Tab: Campañas -->
+                <div id="crm-tab-campaigns" class="hidden space-y-6">
+                    <div class="content-card max-w-2xl mx-auto">
+                        <h3 class="text-lg font-semibold mb-4 text-[#2c3e50]">Enviar Mensaje / Campaña</h3>
+                        <form id="form-campaign" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Canal</label>
+                                <select id="campaign-channel" class="w-full border p-2 rounded" required>
+                                    <option value="email">Email</option>
+                                    <option value="sms">SMS</option>
+                                    <option value="whatsapp">WhatsApp</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Destinatarios</label>
+                                <select id="campaign-audience" class="w-full border p-2 rounded" required>
+                                    <option value="todos">Todos los Miembros</option>
+                                    <option value="activos">Solo Activos</option>
+                                    <option value="morosos">Con Pagos Pendientes</option>
+                                    <option value="inactivos">Inactivos</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Asunto (Solo Email)</label>
+                                <input type="text" id="campaign-subject" class="w-full border p-2 rounded"
+                                    placeholder="Asunto del correo" />
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Mensaje</label>
+                                <textarea id="campaign-message" class="w-full border p-2 rounded h-32" required
+                                    placeholder="Escribe tu mensaje aquí..."></textarea>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" id="btn-send-campaign"
+                                    class="btn-primary px-6 py-2 rounded-lg font-bold">
+                                    <i data-lucide="send" class="w-4 h-4 inline mr-2"></i> Enviar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tab: Historial -->
+                <div id="crm-tab-history" class="hidden space-y-6">
+                    <div class="content-card">
+                        <h3 class="text-lg font-semibold mb-4 text-[#2c3e50]">Historial de Envíos</h3>
+                        <div id="history-list" class="overflow-x-auto">
+                            <!-- History table injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. VISTA AJUSTES -->
+            <section id="view-settings" class="space-y-8 hidden-view" aria-hidden="true">
+                <h2 class="section-title">AJUSTES DEL SISTEMA</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Gestión de Planes y Servicios</h3>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button
+                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Definir
+                                Tipos de Membresía</button>
+                            <button
+                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Definir
+                                Categorías de Clases</button>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Comunicación y Notificaciones</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 border rounded-lg bg-green-50">
+                                <p class="font-medium">Enviar recordatorios de clase (24h antes)</p>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked />
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#ff4500]"></div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 border rounded-lg bg-red-50">
+                                <p class="font-medium">Notificación automática por pago fallido</p>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" class="sr-only peer" checked />
+                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#ff4500]"></div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Configuración General</h3>
+                        <button
+                            class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Gestión
+                            de Roles y Permisos</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modales -->
+    <div id="modal-socio" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Nuevo Miembro</h3>
+            <form id="form-socio" class="space-y-4">
+                <input type="text" id="socio-nombre" placeholder="Nombre" class="w-full border p-2 rounded" required />
+                <input type="text" id="socio-apellido" placeholder="Apellido" class="w-full border p-2 rounded"
+                    required />
+                <input type="email" id="socio-email" placeholder="Email" class="w-full border p-2 rounded" required />
+                <input type="tel" id="socio-telefono" placeholder="Teléfono" class="w-full border p-2 rounded" />
+                <select id="socio-estado" class="w-full border p-2 rounded" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                    <option value="Suspendido">Suspendido</option>
+                </select>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btn-cancel-socio" class="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#ff4500] text-white rounded">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-clase" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Nueva Clase</h3>
+            <form id="form-clase" class="space-y-4">
+                <input type="text" id="clase-nombre" placeholder="Nombre de la Clase" class="w-full border p-2 rounded"
+                    required />
+                <select id="clase-entrenador" class="w-full border p-2 rounded" required>
+                    <option value="">Seleccionar Entrenador</option>
+                </select>
+                <input type="datetime-local" id="clase-horario" class="w-full border p-2 rounded" required />
+                <input type="number" id="clase-capacidad" placeholder="Capacidad Máxima"
+                    class="w-full border p-2 rounded" required />
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btn-cancel-clase" class="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#ff4500] text-white rounded">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-entrenador"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex justify-center items-center">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 class="text-xl font-bold mb-4">Nuevo Entrenador</h3>
+            <form id="form-entrenador" class="space-y-4">
+                <input type="text" id="entrenador-nombre" placeholder="Nombre" class="w-full border p-2 rounded"
+                    required />
+                <input type="text" id="entrenador-apellido" placeholder="Apellido" class="w-full border p-2 rounded"
+                    required />
+                <input type="email" id="entrenador-email" placeholder="Email" class="w-full border p-2 rounded"
+                    required />
+                <input type="text" id="entrenador-especialidad" placeholder="Especialidad (ej: Yoga, Box)"
+                    class="w-full border p-2 rounded" />
+                <select id="entrenador-estado" class="w-full border p-2 rounded" required>
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                    <option value="De Licencia">De Licencia</option>
+                </select>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btn-cancel-entrenador"
+                        class="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#ff4500] text-white rounded">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Inventario -->
+    <div id="modal-inventory"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-[1100] flex justify-center items-center">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 id="modal-inventory-title" class="text-xl font-bold mb-4">Nuevo Equipo</h3>
+            <form id="form-inventory" class="space-y-4">
+                <input type="hidden" id="inventory-id" />
+                <input type="text" id="inventory-nombre" placeholder="Nombre" class="w-full border p-2 rounded"
+                    required />
+                <select id="inventory-categoria" class="w-full border p-2 rounded" required>
+                    <option value="">Seleccionar Categoría</option>
+                    <option value="Cardio">Cardio</option>
+                    <option value="Musculación">Musculación</option>
+                    <option value="Peso Libre">Peso Libre</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                </select>
+                <select id="inventory-estado" class="w-full border p-2 rounded" required>
+                    <option value="Operativo">Operativo</option>
+                    <option value="En Mantenimiento">En Mantenimiento</option>
+                    <option value="Fuera de Servicio">Fuera de Servicio</option>
+                </select>
+                <input type="number" id="inventory-cantidad" placeholder="Cantidad" class="w-full border p-2 rounded"
+                    min="1" required />
+                <input type="text" id="inventory-ubicacion" placeholder="Ubicación" class="w-full border p-2 rounded" />
+                <input type="date" id="inventory-mantenimiento" placeholder="Último Mantenimiento"
+                    class="w-full border p-2 rounded" />
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btn-cancel-inventory"
+                        class="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#ff4500] text-white rounded">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Plantilla CRM -->
+    <div id="modal-template"
+        class="fixed inset-0 bg-black bg-opacity-50 hidden z-[1100] flex justify-center items-center">
+        <div class="bg-white p-6 rounded-lg w-full max-w-md">
+            <h3 id="modal-template-title" class="text-xl font-bold mb-4">Nueva Plantilla</h3>
+            <form id="form-template" class="space-y-4">
+                <input type="hidden" id="template-id" />
+                <input type="text" id="template-name" placeholder="Nombre de la Plantilla"
+                    class="w-full border p-2 rounded" required />
+                <select id="template-channel" class="w-full border p-2 rounded">
+                    <option value="">Canal (Opcional)</option>
+                    <option value="email">Email</option>
+                    <option value="sms">SMS</option>
+                    <option value="whatsapp">WhatsApp</option>
+                </select>
+                <textarea id="template-content" placeholder="Contenido del mensaje..."
+                    class="w-full border p-2 rounded h-32" required></textarea>
+                <div class="flex justify-end space-x-2">
+                    <button type="button" id="btn-cancel-template"
+                        class="px-4 py-2 bg-gray-200 rounded">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-[#ff4500] text-white rounded">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="./js/utils.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/validators.js"></script>
+    <script src="./js/inventory.js"></script>
+    <script src="./js/crm.js"></script>
+    <script src="./js/access.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/socios.js"></script>
+    <script src="./js/clases.js"></script>
+    <script src="./js/staff.js"></script>
+    <script src="./js/finance.js"></script>
+    <script src="./js/reports.js"></script>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const navList = document.getElementById('nav-list');
+            const sidebar = document.getElementById('sidebar');
+
+            function switchView(viewName) {
+                console.log('Switching to view:', viewName);
+                try {
+                    // Ocultar todas las vistas
+                    document.querySelectorAll('[id^="view-"]').forEach(view => {
+                        view.classList.add('hidden-view');
+                        view.setAttribute('aria-hidden', 'true');
+                    });
+
+                    // Mostrar la vista solicitada
+                    const targetView = document.getElementById(`view-${viewName}`);
+                    if (targetView) {
+                        targetView.classList.remove('hidden-view');
+                        targetView.setAttribute('aria-hidden', 'false');
+                    } else {
+                        console.error('View not found:', viewName);
+                    }
+
+                    // Actualizar estado de navegación
+                    navList.querySelectorAll('a').forEach(link => {
+                        link.classList.remove('nav-active');
+                        link.classList.add('nav-link');
+                        if (link.getAttribute('data-view') === viewName) {
+                            link.classList.add('nav-active');
+                            link.classList.remove('nav-link');
+                        }
+                    });
+
+                    // Cerrar sidebar en móvil
+                    if (window.innerWidth < 768 && sidebar.classList.contains('sidebar-open')) {
+                        sidebar.classList.remove('sidebar-open');
+                        sidebar.classList.add('-translate-x-full');
+                    }
+
+                    // Re-render icons
+                    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+                        lucide.createIcons();
+                    }
+
+                    // Cargar datos específicos de la vista
+                    try {
+                        if (viewName === 'dashboard' && typeof loadDashboardStats === 'function') loadDashboardStats();
+                        if (viewName === 'members') {
+                            if (typeof fetchMembers === 'function') fetchMembers();
+                            if (typeof loadMembresias === 'function') loadMembresias();
+                        }
+                        if (viewName === 'classes' && typeof loadClasses === 'function') loadClasses();
+                        if (viewName === 'staff' && typeof loadEntrenadores === 'function') loadEntrenadores();
+                        if (viewName === 'finance' && typeof loadPagos === 'function') loadPagos();
+                        if (viewName === 'reports' && typeof loadAnalytics === 'function') loadAnalytics();
+                        if (viewName === 'inventory' && typeof loadInventory === 'function') loadInventory();
+                        if (viewName === 'crm') {
+                            // Default to templates tab
+                            if (typeof switchCRMTab === 'function') switchCRMTab('templates');
+                        }
+                    } catch (dataError) {
+                        console.error('Error loading data for view:', viewName, dataError);
+                    }
+
+                } catch (error) {
+                    console.error('Error in switchView:', error);
+                }
+            }
+
+            // Listener para la navegación lateral
+            navList.addEventListener('click', (e) => {
+                const link = e.target.closest('a');
+                if (link) {
+                    const viewName = link.getAttribute('data-view');
+                    console.log('Clicked nav link:', viewName);
+                    if (viewName) {
+                        switchView(viewName);
+                    }
+                }
+            });
+
+            // Mobile menu toggle
+            const btnMenu = document.getElementById('menu-toggle');
+            if (btnMenu) {
+                btnMenu.addEventListener('click', () => {
+                    sidebar.classList.toggle('-translate-x-full');
+                    sidebar.classList.toggle('sidebar-open');
+                });
+            }
+
+            // Initial load
+            switchView('dashboard');
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+        });
+
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            const dateElement = document.getElementById('current-date');
+            if (dateElement) {
+                dateElement.textContent = now.toLocaleDateString('es-ES', options);
+            }
+        }
+    </script>
+    <!-- QRCode Logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const qrContainerStaff = document.getElementById('qrcode-manual-staff');
+            if (qrContainerStaff && typeof QRCode !== 'undefined') {
+                new QRCode(qrContainerStaff, {
+                    text: "https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md",
+                    width: 80,
+                    height: 80,
+                    colorDark: "#000000",
+                    colorLight: "#ffffff",
+                    correctLevel: QRCode.CorrectLevel.H
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

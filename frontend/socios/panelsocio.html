@@ -1,0 +1,863 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Socio | Gestión del Gimnasio</title>
+    <!-- Incluye Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Incluye Chart.js para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <!-- Incluye Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="panelsocio.css">
+</head>
+
+<body>
+
+    <div id="app" class="min-h-screen flex flex-col">
+
+        <!-- Encabezado del Dashboard -->
+        <header class="bg-white shadow-md sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <h1 class="text-2xl font-bold text-gray-800 flex items-center">
+                    <span class="main-accent-text mr-2">
+                        <!-- Icono de Bicep/Fuerza -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="w-6 h-6">
+                            <path
+                                d="M20.7 7.7a.8.8 0 0 0 0-1.1c-.6-.6-1.5-.9-2.2-.9H5.5a3 3 0 0 0 0 6H19a.7.7 0 0 1 .5 1.2c-.4.3-1.4 1.3-1.4 2.1a3 3 0 0 0 3 3h.2a.8.8 0 0 0 .5-.2c.6-.6 1-.9 1.7-.9h.2a1 1 0 0 0 1-1V9a.8.8 0 0 0-.2-.5z">
+                            </path>
+                        </svg>
+                    </span>
+                    Panel del Socio
+                </h1>
+                <div class="flex items-center space-x-4">
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle"
+                        class="text-gray-500 hover:text-orange-600 focus:outline-none transition-colors">
+                        <i data-lucide="moon" class="w-6 h-6"></i>
+                    </button>
+                    <span id="welcome-message" class="text-gray-600 font-medium hidden sm:inline">¡Hola, Socio!</span>
+                    <div class="relative">
+                        <img class="h-10 w-10 rounded-full object-cover ring-2 ring-slate-700 cursor-pointer"
+                            src="https://placehold.co/40x40/F97316/FFFFFF?text=S" alt="Foto de perfil">
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Contenido Principal con Navegación por Pestañas -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow">
+
+            <!-- Navegación de Pestañas (Tabs) -->
+            <div class="mb-6 border-b border-gray-200">
+                <nav class="-mb-px flex space-x-4 sm:space-x-8 overflow-x-auto pb-2" aria-label="Tabs">
+                    <button id="tab-perfil" onclick="showTab('perfil')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="user" class="w-5 h-5 mr-2"></i> Gestión de la Cuenta
+                    </button>
+                    <button id="tab-progreso" onclick="showTab('progreso')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="trending-up" class="w-5 h-5 mr-2"></i> Seguimiento y Progreso
+                    </button>
+                    <button id="tab-horarios" onclick="showTab('horarios')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="calendar" class="w-5 h-5 mr-2"></i> Horarios y Reservas
+                    </button>
+                    <button id="tab-facturacion" onclick="showTab('facturacion')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="credit-card" class="w-5 h-5 mr-2"></i> Facturación y Pagos
+                    </button>
+                    <button id="tab-recursos" onclick="showTab('recursos')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="monitor-play" class="w-5 h-5 mr-2"></i> Recursos Digitales
+                    </button>
+                    <button id="tab-bienestar" onclick="showTab('bienestar')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="heart-pulse" class="w-5 h-5 mr-2"></i> Bienestar y Hábitos
+                    </button>
+                    <button id="tab-comunicacion" onclick="showTab('comunicacion')"
+                        class="tab-button inline-flex items-center px-1 py-3 border-b-2 font-medium text-sm transition-colors duration-200 text-gray-500 hover:text-orange-600 hover:border-orange-300 whitespace-nowrap">
+                        <i data-lucide="bell" class="w-5 h-5 mr-2"></i> Comunicación
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Contenido de las Pestañas -->
+
+            <!-- 1. Gestión de la Cuenta Personal (Perfil) -->
+            <div id="perfil" class="tab-content grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Columna de Perfil (Izquierda) -->
+                <div class="lg:col-span-2 space-y-6">
+                    <!-- User Info Card -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                        <div class="flex items-center space-x-4 mb-6">
+                            <div class="relative">
+                                <img class="h-20 w-20 rounded-full object-cover ring-4 ring-orange-100"
+                                    src="https://placehold.co/80x80/F97316/FFFFFF?text=S" alt="Foto de perfil">
+                                <div
+                                    class="absolute bottom-0 right-0 h-5 w-5 bg-green-500 border-4 border-white rounded-full">
+                                </div>
+                            </div>
+                            <div>
+                                <h2 id="profile-name" class="text-2xl font-bold text-gray-800">Cargando...</h2>
+                                <p id="profile-email" class="text-gray-500">cargando@email.com</p>
+                                <span
+                                    class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800 mt-2">
+                                    Socio Activo
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Badges Section -->
+                        <div class="mt-6 border-t pt-4">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                                <i data-lucide="award" class="w-5 h-5 mr-2 text-orange-500"></i> Mis Insignias
+                            </h3>
+                            <div id="badges-container" class="flex flex-wrap gap-3">
+                                <!-- Badges will be loaded here -->
+                                <p class="text-sm text-gray-400 italic">Cargando insignias...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Información de Perfil</h2>
+                        <form id="profile-form" class="space-y-4">
+                            <!-- Foto de Perfil -->
+                            <div class="flex items-center space-x-4">
+                                <img class="h-16 w-16 rounded-full object-cover ring-2 ring-orange-500"
+                                    src="https://placehold.co/64x64/F97316/FFFFFF?text=JP" alt="Foto de perfil">
+                                <button type="button"
+                                    class="px-4 py-2 bg-gray-100 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-200 transition-colors">
+                                    Cambiar Foto
+                                </button>
+                            </div>
+                            <!-- Nombre y Apellido -->
+                            <div>
+                                <label for="nombre" class="block text-sm font-medium text-gray-700">Nombre y
+                                    Apellido</label>
+                                <input type="text" id="nombre" value=""
+                                    class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-orange-500 focus:border-orange-500">
+                            </div>
+                            <!-- Datos de Contacto -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                    <input type="email" id="email" value=""
+                                        class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                                <div>
+                                    <label for="telefono"
+                                        class="block text-sm font-medium text-gray-700">Teléfono</label>
+                                    <input type="tel" id="telefono" value=""
+                                        class="mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:ring-orange-500 focus:border-orange-500">
+                                </div>
+                            </div>
+                            <!-- Contraseña -->
+                            <div class="pt-2">
+                                <h3 class="text-lg font-medium mb-3">Seguridad</h3>
+                                <button type="button" id="btn-change-password"
+                                    class="px-4 py-2 secondary-accent text-white text-sm font-medium rounded-lg hover:bg-slate-700 transition-colors shadow-md">
+                                    Cambiar Contraseña
+                                </button>
+                            </div>
+                            <button type="submit"
+                                class="w-full sm:w-auto mt-4 px-6 py-3 main-accent text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/50">
+                                Guardar Cambios
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Membresía y Acceso Digital (Derecha) -->
+                <div class="lg:col-span-1 space-y-6">
+                    <!-- Tarjeta de Membresía -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-orange-500">
+                        <h2 class="text-xl font-semibold mb-4">Información de Membresía</h2>
+                        <dl class="space-y-3">
+                            <div class="flex justify-between">
+                                <dt class="text-gray-500">Tipo de Membresía:</dt>
+                                <dd id="membership-type" class="font-medium text-gray-900"></dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-gray-500">Estado:</dt>
+                                <dd id="membership-status"
+                                    class="font-bold text-lg px-3 py-1 rounded-full text-white bg-green-500">
+
+                                </dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-gray-500">Fecha de Inicio:</dt>
+                                <dd id="membership-start" class="font-medium text-gray-900"></dd>
+                            </div>
+                        </dl>
+                        <button onclick="openPaymentModal()"
+                            class="w-full mt-6 py-3 px-4 main-accent text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors shadow-lg shadow-orange-500/50 flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-5 h-5 mr-2"></i>
+                            Pagar Cuota Mensual
+                        </button>
+                    </div>
+
+                    <!-- Nuevo: Acceso Digital QR/Código de Barras -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-slate-700">
+                        <h2 class="text-xl font-semibold mb-4">Acceso Digital (QR/Código)</h2>
+                        <div
+                            class="flex flex-col items-center p-4 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                            <!-- Placeholder para el Código QR -->
+                            <img id="qr-image" src="https://placehold.co/150x150/F97316/FFFFFF?text=GYM+ACCESS+QR"
+                                alt="Código QR de Acceso"
+                                class="w-40 h-40 object-contain p-2 bg-white rounded-lg shadow-inner mb-4">
+                            <p class="text-sm font-bold text-slate-800">Código de Acceso Único:</p>
+                            <p id="access-code" class="text-2xl font-mono main-accent-text tracking-wider"></p>
+                            <button
+                                class="mt-4 py-2 px-4 secondary-accent text-white text-sm font-semibold rounded-lg hover:bg-slate-700 transition-colors shadow-md"
+                                onclick="generateNewAccessCode()">
+                                Actualizar Código
+                            </button>
+                        </div>
+                        <p class="mt-4 text-xs text-gray-500 text-center">Muestra este código en el lector de entrada.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Seguimiento y Progreso -->
+            <div id="progreso" class="tab-content hidden space-y-8">
+
+                <!-- Módulo de Puntos y Asistencia -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 border-b pb-2 main-accent-text flex items-center">
+                        <i data-lucide="award" class="w-6 h-6 mr-2 text-yellow-500"></i> Sistema de Puntos por
+                        Asistencia
+                    </h2>
+
+                    <!-- Puntos Totales -->
+                    <div
+                        class="flex justify-between items-center bg-orange-50 p-4 rounded-lg mb-6 border border-orange-200">
+                        <span class="text-xl font-medium text-orange-800">Puntos Totales Acumulados:</span>
+                        <span id="total-points" class="text-5xl font-extrabold text-orange-600">0</span>
+                    </div>
+
+                    <!-- Asistencia -->
+                    <div class="p-4 border border-green-300 rounded-xl bg-green-50 shadow-inner max-w-lg mx-auto">
+                        <h3 class="font-bold text-xl text-green-700 mb-3 flex items-center justify-center">
+                            <i data-lucide="check-circle" class="w-5 h-5 mr-2"></i> Asistencia Diaria
+                        </h3>
+                        <p class="text-sm text-gray-600 mb-4 text-center">Gana <span class="font-bold text-green-700">10
+                                Puntos</span> (una vez al día).</p>
+                        <button id="attendance-button" onclick="markAttendance()"
+                            class="w-full py-3 px-4 rounded-lg font-bold text-white bg-green-600 hover:bg-green-700 transition duration-300 shadow-md">
+                            Marcar Asistencia
+                        </button>
+                        <p id="attendance-status" class="mt-2 text-xs text-center text-green-700 font-medium hidden">
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Historial de Asistencias (NUEVO) -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-semibold mb-6 border-b pb-2 main-accent-text flex items-center">
+                        <i data-lucide="calendar-check" class="w-6 h-6 mr-2 text-orange-600"></i> Historial de
+                        Asistencias
+                    </h2>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        <!-- Calendario Visual -->
+                        <div class="lg:col-span-2">
+                            <div class="flex justify-between items-center mb-4">
+                                <h3 id="calendar-month-year" class="text-lg font-bold text-gray-800">Noviembre 2024</h3>
+                                <div class="flex space-x-2">
+                                    <button onclick="changeMonth(-1)" class="p-1 hover:bg-gray-100 rounded-full"><i
+                                            data-lucide="chevron-left" class="w-5 h-5"></i></button>
+                                    <button onclick="changeMonth(1)" class="p-1 hover:bg-gray-100 rounded-full"><i
+                                            data-lucide="chevron-right" class="w-5 h-5"></i></button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-7 gap-2 text-center mb-2">
+                                <div class="text-xs font-semibold text-gray-500">Dom</div>
+                                <div class="text-xs font-semibold text-gray-500">Lun</div>
+                                <div class="text-xs font-semibold text-gray-500">Mar</div>
+                                <div class="text-xs font-semibold text-gray-500">Mié</div>
+                                <div class="text-xs font-semibold text-gray-500">Jue</div>
+                                <div class="text-xs font-semibold text-gray-500">Vie</div>
+                                <div class="text-xs font-semibold text-gray-500">Sáb</div>
+                            </div>
+                            <div id="attendance-calendar" class="grid grid-cols-7 gap-2">
+                                <!-- Días generados por JS -->
+                            </div>
+                            <div class="mt-4 flex items-center space-x-4 text-xs text-gray-500">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-green-500 rounded-full mr-1"></div> Asistió
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-gray-100 border border-gray-200 rounded-full mr-1"></div> No
+                                    asistió
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Estadísticas y Gráfico -->
+                        <div class="lg:col-span-1 space-y-6">
+                            <!-- Tarjetas de Estadísticas -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-orange-50 p-4 rounded-lg border border-orange-100 text-center">
+                                    <p class="text-xs text-orange-600 font-semibold uppercase">Racha Actual</p>
+                                    <p id="stat-streak" class="text-3xl font-bold text-gray-800">0</p>
+                                    <p class="text-xs text-gray-500">días seguidos</p>
+                                </div>
+                                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 text-center">
+                                    <p class="text-xs text-blue-600 font-semibold uppercase">Este Mes</p>
+                                    <p id="stat-month-total" class="text-3xl font-bold text-gray-800">0</p>
+                                    <p class="text-xs text-gray-500">asistencias</p>
+                                </div>
+                            </div>
+
+                            <!-- Gráfico Mensual -->
+                            <div class="h-48">
+                                <canvas id="attendanceChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Módulo 1: Calculadora de Grasa Corporal -->
+                    <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-lg flex flex-col items-center">
+                        <h2 class="text-xl font-semibold mb-4 text-center">Nivel de Grasa Corporal (Ejemplo)</h2>
+                        <div class="gauge-container mb-4">
+                            <svg viewBox="0 0 100 50" class="w-full h-auto">
+                                <path id="gauge-arc" d="M 10 50 A 40 40 0 0 1 90 50 L 80 50 A 30 30 0 0 0 20 50 Z"
+                                    fill="#E5E7EB" />
+                                <path d="M 10 50 A 40 40 0 0 1 40 16.5 L 34.5 24 A 30 30 0 0 0 20 50 Z"
+                                    fill="#10B981" />
+                                <path d="M 40 16.5 A 40 40 0 0 1 60 16.5 L 55 24 A 30 30 0 0 0 34.5 24 Z"
+                                    fill="#F59E0B" />
+                                <path d="M 60 16.5 A 40 40 0 0 1 90 50 L 80 50 A 30 30 0 0 0 65.5 24 Z"
+                                    fill="#EF4444" />
+                                <line x1="50" y1="50" x2="60" y2="28" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" stroke-linejoin="round" class="text-gray-800 needle-line" />
+                            </svg>
+                            <div class="gauge-text">
+                                <p class="text-3xl font-bold text-gray-800">18%</p>
+                                <p class="text-sm font-medium text-gray-600">Nivel Normal</p>
+                            </div>
+                        </div>
+                        <form id="fat-calc-form" class="w-full space-y-3">
+                            <input type="number" step="0.1" placeholder="Peso (kg)"
+                                class="w-full border border-gray-300 rounded-lg p-3">
+                            <input type="number" step="0.01" placeholder="Altura (m)"
+                                class="w-full border border-gray-300 rounded-lg p-3">
+                            <button type="submit"
+                                class="w-full py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors">
+                                Calcular Ahora
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Módulo 2: Calculadora TMB -->
+                    <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2 flex items-center text-slate-700">
+                            <i data-lucide="zap" class="w-5 h-5 mr-2 text-orange-500"></i> Calorías Diarias (TMB)
+                        </h2>
+                        <p class="text-sm text-gray-500 mb-4">Estima las calorías que tu cuerpo quema en reposo.</p>
+                        <form id="tmb-calc-form" class="w-full space-y-3">
+                            <input type="number" placeholder="Edad"
+                                class="w-full border border-gray-300 rounded-lg p-3">
+                            <select class="w-full border border-gray-300 rounded-lg p-3">
+                                <option>Género</option>
+                                <option>Masculino</option>
+                                <option>Femenino</option>
+                            </select>
+                            <input type="number" step="0.1" placeholder="Nivel de Actividad (1.2 a 1.9)"
+                                class="w-full border border-gray-300 rounded-lg p-3">
+                            <button type="submit"
+                                class="w-full py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors">
+                                Calcular TMB
+                            </button>
+                        </form>
+                        <div id="tmb-result"
+                            class="mt-4 p-3 bg-orange-50 border border-orange-200 rounded-lg text-center">
+                            <p class="text-sm text-gray-600">Tu Gasto Calórico Diario estimado es:</p>
+                            <p class="text-3xl font-extrabold main-accent-text">2,100 kcal</p>
+                        </div>
+                    </div>
+
+                    <!-- Módulo 3: Plan de Entrenamiento -->
+                    <div class="md:col-span-1 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Plan de Entrenamiento Personalizado
+                        </h2>
+                        <p class="text-lg font-bold text-gray-800 mb-1">Fase: Ganancia Muscular 2.0</p>
+                        <p class="text-sm text-gray-500 mb-4">Asignado por: Coach Martina V.</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="font-medium">Día 1: Pecho y Tríceps</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="font-medium">Día 2: Espalda y Bíceps</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <span class="font-medium">Día 3: Piernas (Fuerza)</span>
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-orange-500"></i>
+                            </div>
+                        </div>
+                        <button
+                            class="w-full mt-4 py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors">
+                            Acceder a Videos y Descripciones
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gráfico de Evolución de Peso -->
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-semibold mb-4 border-b pb-2">Evolución de Peso (Últimos 6 meses)</h2>
+                    <div class="flex space-x-4 mb-4">
+                        <input type="number" step="0.1" placeholder="Registrar Peso (kg)" id="new-weight"
+                            class="border border-gray-300 rounded-lg p-2 max-w-xs">
+                        <button onclick="logWeight()"
+                            class="px-4 py-2 main-accent text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors">
+                            Registrar
+                        </button>
+                    </div>
+                    <div class="h-80">
+                        <canvas id="weightChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Horarios y Reservas -->
+            <div id="horarios" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Columna de Reservas -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <!-- Mis Próximas Reservas -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2 flex items-center">
+                                <i data-lucide="bookmark-check" class="w-5 h-5 mr-2 text-green-500"></i> Mis
+                                Próximas
+                                Reservas
+                            </h2>
+                            <ul id="reservas-list" class="space-y-4">
+                                <!-- Las reservas se cargarán dinámicamente aquí -->
+                            </ul>
+                        </div>
+
+                        <!-- Clases Disponibles -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">Clases Disponibles</h2>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <select id="day-filter"
+                                    class="border rounded-lg p-2 text-sm bg-gray-50 focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Hoy</option>
+                                    <option value="tomorrow">Mañana</option>
+                                    <option value="all">Todas las Clases</option>
+                                </select>
+                                <select id="instructor-filter"
+                                    class="border rounded-lg p-2 text-sm bg-gray-50 focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Instructor (Todos)</option>
+                                    <option value="Juan Pérez">Juan Pérez</option>
+                                    <option value="María González">María González</option>
+                                    <option value="Carlos López">Carlos López</option>
+                                </select>
+                                <select id="intensity-filter"
+                                    class="border rounded-lg p-2 text-sm bg-gray-50 focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Intensidad (Todas)</option>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Media">Media</option>
+                                    <option value="Baja">Baja</option>
+                                </select>
+                                <select id="type-filter"
+                                    class="border rounded-lg p-2 text-sm bg-gray-50 focus:ring-2 focus:ring-orange-500">
+                                    <option value="">Tipo (Todos)</option>
+                                    <option value="Cardio">Cardio</option>
+                                    <option value="Fuerza">Fuerza</option>
+                                    <option value="Flexibilidad">Flexibilidad</option>
+                                </select>
+                            </div>
+                            <div id="clases-list" class="space-y-4">
+                                <!-- Las clases se cargarán dinámicamente aquí -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Configuración de Reservas -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-slate-700">
+                            <h2 class="text-xl font-semibold mb-4">Configuración de Reservas</h2>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" checked
+                                            class="form-checkbox text-orange-600 rounded-lg ring-orange-500">
+                                        <span class="ml-2 text-gray-700">Recibir recordatorio por Email</span>
+                                    </label>
+                                </div>
+                                <div>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox"
+                                            class="form-checkbox text-orange-600 rounded-lg ring-orange-500">
+                                        <span class="ml-2 text-gray-700">Recibir recordatorio por SMS</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <p class="mt-4 text-sm text-gray-500">Las clases se pueden cancelar hasta 6 horas antes
+                                del
+                                inicio.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Facturación y Pagos -->
+            <div id="facturacion" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Próximo Pago y Métodos -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <!-- Próximo Pago -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-red-500">
+                            <h2 class="text-xl font-semibold mb-4">Próximo Pago Automático</h2>
+                            <div class="space-y-2">
+                                <p class="text-4xl font-bold text-red-600 mb-1">$3,000</p>
+                                <p class="text-lg font-medium text-gray-700">Fecha: 01/12/2024</p>
+                                <p class="text-sm text-gray-500">Concepto: Cuota Mensual</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Historial de Pagos -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2">Historial de Pagos</h2>
+                        <div id="payments-list" class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th
+                                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Fecha</th>
+                                        <th
+                                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Concepto</th>
+                                        <th
+                                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Método</th>
+                                        <th
+                                            class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                            Monto</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pagos-list" class="bg-white divide-y divide-gray-200">
+                                    <!-- Los pagos se cargarán dinámicamente aquí -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Recursos Digitales -->
+            <div id="recursos" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Biblioteca de Ejercicios -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2 main-accent-text flex items-center">
+                            <i data-lucide="tv-2" class="w-6 h-6 mr-2"></i> Biblioteca de Ejercicios On-Demand
+                        </h2>
+                        <p class="text-sm text-gray-600 mb-4">Acceso exclusivo a videos de entrenamiento.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div
+                                class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                                <img src="https://placehold.co/400x225/F97316/FFFFFF?text=VIDEO%20YOGA" alt="Yoga Flow"
+                                    class="w-full h-auto object-cover">
+                                <div class="p-4">
+                                    <p class="font-bold text-lg text-slate-800">Rutina de Yoga Flow (45 min)</p>
+                                    <p class="text-sm text-gray-500">Nivel Intermedio</p>
+                                    <button
+                                        class="mt-3 w-full py-2 main-accent text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition-colors"
+                                        onclick="showMessage('Iniciando Video de Yoga...')">
+                                        Ver Ahora
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div
+                                class="bg-gray-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                                <img src="https://placehold.co/400x225/334155/FFFFFF?text=VIDEO%20HIIT"
+                                    alt="HIIT en Casa" class="w-full h-auto object-cover">
+                                <div class="p-4">
+                                    <p class="font-bold text-lg text-slate-800">HIIT - Quema Rápida (20 min)</p>
+                                    <p class="text-sm text-gray-500">Nivel Avanzado</p>
+                                    <button
+                                        class="mt-3 w-full py-2 main-accent text-white text-sm font-semibold rounded-lg hover:bg-orange-600 transition-colors"
+                                        onclick="showMessage('Iniciando Video de HIIT...')">
+                                        Ver Ahora
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tutoriales y Nutrición -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-slate-700">
+                            <h2
+                                class="text-xl font-semibold mb-4 border-b pb-2 secondary-accent-text flex items-center">
+                                <i data-lucide="dumbbell" class="w-6 h-6 mr-2 text-slate-700"></i> Tutoriales de
+                                Equipo
+                            </h2>
+                            <p class="text-sm text-gray-600 mb-4">Aprende a usar correctamente cada máquina.</p>
+                            <ul class="space-y-3">
+                                <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center hover:bg-gray-100 transition-colors cursor-pointer"
+                                    onclick="showMessage('Abriendo Tutorial: Prensa de Piernas')">
+                                    <span class="font-medium text-gray-800">Prensa de Piernas</span>
+                                    <i data-lucide="play" class="w-5 h-5 text-orange-500"></i>
+                                </li>
+                                <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center hover:bg-gray-100 transition-colors cursor-pointer"
+                                    onclick="showMessage('Abriendo Tutorial: Máquina Smith')">
+                                    <span class="font-medium text-gray-800">Máquina Smith</span>
+                                    <i data-lucide="play" class="w-5 h-5 text-orange-500"></i>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-orange-500">
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2 main-accent-text flex items-center">
+                                <i data-lucide="carrot" class="w-6 h-6 mr-2"></i> Guías de Nutrición
+                            </h2>
+                            <p class="text-sm text-gray-600 mb-4">Guías rápidas para maximizar tu recuperación.</p>
+                            <ul class="space-y-3">
+                                <li class="p-3 bg-gray-50 rounded-lg flex justify-between items-center hover:bg-gray-100 transition-colors cursor-pointer"
+                                    onclick="showMessage('Descargando Guía...')">
+                                    <span class="font-medium text-gray-800">Recuperación Post-Entreno</span>
+                                    <i data-lucide="download" class="w-5 h-5 text-slate-700"></i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Bienestar y Hábitos -->
+            <div id="bienestar" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- Seguimiento de Sueño -->
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-xl font-semibold mb-4 border-b pb-2 main-accent-text flex items-center">
+                            <i data-lucide="moon" class="w-6 h-6 mr-2"></i> Calidad del Sueño
+                        </h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <p class="text-xs text-gray-500">Promedio Semanal</p>
+                                <p class="text-3xl font-bold secondary-accent-text">7.5h</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <p class="text-xs text-gray-500">Último Registro</p>
+                                <p class="text-3xl font-bold text-green-600">8.1h</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <p class="text-xs text-gray-500">Meta</p>
+                                <p class="text-3xl font-bold main-accent-text">8h</p>
+                            </div>
+                        </div>
+
+                        <div class="flex space-x-4 mb-4">
+                            <input type="number" step="0.1" placeholder="Horas dormidas hoy (h)" id="new-sleep"
+                                class="border border-gray-300 rounded-lg p-2 max-w-xs">
+                            <button onclick="logSleep()"
+                                class="px-4 py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors">
+                                Registrar Sueño
+                            </button>
+                        </div>
+
+                        <div class="h-64">
+                            <canvas id="sleepChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Manejo del Estrés -->
+                    <div class="lg:col-span-1 space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-orange-500">
+                            <h2
+                                class="text-xl font-semibold mb-4 border-b pb-2 secondary-accent-text flex items-center">
+                                <i data-lucide="brain-circuit" class="w-6 h-6 mr-2 text-orange-500"></i> Manejo del
+                                Estrés
+                            </h2>
+                            <p class="text-sm text-gray-600 mb-4">Herramientas para mantener tu mente en calma.</p>
+                            <div class="p-3 bg-orange-50 rounded-lg text-center mb-4">
+                                <p class="text-xl font-bold main-accent-text">Meditación Rápida</p>
+                                <p class="text-sm text-gray-600">Sesión de 5 minutos guiada.</p>
+                            </div>
+                            <button
+                                class="w-full py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors"
+                                onclick="showMessage('Iniciando ejercicio de respiración...')">
+                                <i data-lucide="wind" class="w-5 h-5 mr-2 inline-block"></i> Iniciar Sesión de
+                                Respiración
+                            </button>
+                        </div>
+
+                        <!-- Reto de Hidratación -->
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-slate-700">
+                            <h2
+                                class="text-xl font-semibold mb-4 border-b pb-2 secondary-accent-text flex items-center">
+                                <i data-lucide="droplets" class="w-6 h-6 mr-2 text-blue-500"></i> Reto de
+                                Hidratación
+                            </h2>
+                            <p class="text-sm text-gray-600 mb-2">Objetivo: 8 vasos / día</p>
+                            <div class="w-full bg-gray-200 rounded-full h-4 mb-2">
+                                <div id="hydration-progress"
+                                    class="bg-blue-500 h-4 rounded-full transition-all duration-500" style="width: 50%">
+                                </div>
+                            </div>
+                            <p id="hydration-status" class="text-center font-bold text-blue-600 mb-4">4 de 8 Vasos
+                                (50%)
+                            </p>
+                            <button
+                                class="w-full py-2 main-accent text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors"
+                                onclick="logHydration()">
+                                + 1 Vaso
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Comunicación -->
+            <div id="comunicacion" class="tab-content hidden space-y-8">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Notificaciones y Buzón -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2 flex items-center">
+                                <i data-lucide="alert-triangle" class="w-5 h-5 mr-2 text-yellow-500"></i>
+                                Notificaciones
+                                y Anuncios
+                            </h2>
+                            <ul id="notifications-list" class="space-y-3">
+                                <!-- Las notificaciones se cargarán dinámicamente aquí -->
+                                <li class="p-4 text-center text-gray-500">Cargando notificaciones...</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-lg">
+                            <h2 class="text-xl font-semibold mb-4 border-b pb-2">Buzón de Mensajes</h2>
+                            <button
+                                class="px-4 py-2 secondary-accent text-white font-semibold rounded-lg hover:bg-slate-700 transition-colors shadow-md"
+                                onclick="showMessage('Abriendo Chat/Ticket...')">
+                                <i data-lucide="message-square" class="w-5 h-5 mr-2 inline-block"></i> Abrir Nuevo
+                                Mensaje/Ticket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Encuestas -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border-t-4 border-orange-500">
+                            <h2 class="text-xl font-semibold mb-4">Encuesta Rápida</h2>
+                            <p class="text-gray-700 mb-4">¿Cómo calificarías la última clase de HIIT que tomaste?
+                            </p>
+                            <div class="flex space-x-2">
+                                <button class="p-3 bg-gray-100 rounded-full hover:bg-orange-200 transition-all text-2xl"
+                                    onclick="showMessage('¡Gracias por tu opinión! ⭐')">⭐</button>
+                                <button class="p-3 bg-gray-100 rounded-full hover:bg-orange-200 transition-all text-2xl"
+                                    onclick="showMessage('¡Gracias por tu opinión! ⭐⭐')">⭐⭐</button>
+                                <button class="p-3 bg-gray-100 rounded-full hover:bg-orange-200 transition-all text-2xl"
+                                    onclick="showMessage('¡Gracias por tu opinión! ⭐⭐⭐')">⭐⭐⭐⭐⭐</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Contenedor para mensajes personalizados -->
+        <div id="message-box"
+            class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-xl shadow-2xl opacity-0 transition-opacity duration-300 pointer-events-none z-50">
+            Mensaje de Prueba
+        </div>
+
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="rating-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-6 w-full max-w-md mx-4 transform transition-all scale-100">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Calificar Clase</h3>
+                <button onclick="closeRatingModal()" class="text-gray-400 hover:text-gray-600">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <form id="rating-form" class="space-y-4">
+                <input type="hidden" id="rating-class-id">
+
+                <div class="flex justify-center space-x-2 py-4">
+                    <!-- Star Rating -->
+                    <button type="button" onclick="setRating(1)"
+                        class="star-btn text-gray-300 hover:text-orange-400 transition-colors" data-value="1"><i
+                            data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                    <button type="button" onclick="setRating(2)"
+                        class="star-btn text-gray-300 hover:text-orange-400 transition-colors" data-value="2"><i
+                            data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                    <button type="button" onclick="setRating(3)"
+                        class="star-btn text-gray-300 hover:text-orange-400 transition-colors" data-value="3"><i
+                            data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                    <button type="button" onclick="setRating(4)"
+                        class="star-btn text-gray-300 hover:text-orange-400 transition-colors" data-value="4"><i
+                            data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                    <button type="button" onclick="setRating(5)"
+                        class="star-btn text-gray-300 hover:text-orange-400 transition-colors" data-value="5"><i
+                            data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                </div>
+                <input type="hidden" id="rating-value" required>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Comentario (Opcional)</label>
+                    <textarea id="rating-comment" rows="3"
+                        class="w-full rounded-lg border-gray-300 focus:border-orange-500 focus:ring-orange-500"
+                        placeholder="¿Qué te pareció la clase?"></textarea>
+                </div>
+
+                <div class="flex justify-end space-x-3 pt-2">
+                    <button type="button" onclick="closeRatingModal()"
+                        class="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded-lg">Cancelar</button>
+                    <button type="submit"
+                        class="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 font-medium">Enviar
+                        Calificación</button>
+                </div>
+            </form>
+        </div>
+        <!-- Footer with Manual QR -->
+        <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0 text-center md:text-left">
+                    <p class="text-sm text-gray-500">© 2024 Fitness Pro. Todos los derechos reservados.</p>
+                </div>
+                <div class="flex flex-col items-center">
+                    <p class="text-xs font-bold text-gray-500 mb-2 uppercase tracking-wider">Manual de Usuario</p>
+                    <div id="qrcode-manual" class="bg-white p-2 rounded-lg shadow-sm border border-gray-100"></div>
+                    <a href="https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md" target="_blank"
+                        class="text-xs text-orange-600 hover:text-orange-700 mt-2 font-medium hover:underline">Ver en
+                        GitHub</a>
+                </div>
+            </div>
+        </footer>
+
+    </div> <!-- End of #app -->
+
+    <!-- QRCode.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="panelsocio.js"></script>
+</body>
+
+</html>

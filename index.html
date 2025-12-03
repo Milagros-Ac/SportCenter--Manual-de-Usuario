@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transformación Total - FITNESS PRO</title>
+
+    <link rel="stylesheet" href="frontend/css/landing.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:wght@400;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">FITNESS PRO</a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#tarifas">Tarifas</a></li>
+            </ul>
+            <div class="nav-login">
+                <a href="frontend/socios/loginsocio.html" class="btn btn-socio">Login Socios</a>
+                <a href="frontend/staff/loginstaff.html" class="btn btn-staff">Login Staff</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <div class="hero-slide active" style="background-image: url('assets/img/gimnasio-pesas.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/img/gimnasio-clase-grupal.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/img/gimnasio-cardio.jpg');"></div>
+        <div class="hero-slide" style="background-image: url('assets/img/gimnasio-funcional.jpg');"></div>
+
+        <div class="hero-content">
+            <h1>Transforma tu Potencial. Empieza Hoy.</h1>
+            <p>Máximo rendimiento, equipos de élite y los mejores entrenadores de la ciudad.</p>
+            <a href="#servicios" class="btn btn-cta-principal">EXPLORAR NUESTROS SERVICIOS</a>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <h2>El Gimnasio</h2>
+        <div style="text-align: center; max-width: 900px; margin: auto;">
+            <p style="color: var(--color-secundario); font-size: 1.1em;">
+                En **FITNESS PRO**, fusionamos la tecnología más avanzada con la pasión por el fitness. Nuestro staff
+                está dedicado a impulsar tus límites en un ambiente que te motiva a dar el 100%. Visítanos y descubre
+                por qué somos el centro de entrenamiento preferido de la ciudad.
+            </p>
+            <img src="assets/img/vista-interior.jpg" alt="Vista interior del gimnasio"
+                style="width: 100%; margin-top: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.5);">
+        </div>
+    </section>
+
+    <section id="servicios">
+        <h2>Nuestros Servicios de Entrenamiento</h2>
+        <div class="servicios-grid">
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-crossfit.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>CrossFit</h3>
+                    <p>Entrenamiento de alta intensidad que combina levantamiento olímpico, gimnasia y cardio.</p>
+                    <p class="servicio-precio">$15.000 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horarios</a>
+                </div>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-hiit.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>HIIT</h3>
+                    <p>Rondas cortas de ejercicio explosivo seguidas de breves descansos para quemar calorías.</p>
+                    <p class="servicio-precio">$14.000 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horarios</a>
+                </div>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-boxeo.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>Boxeo Funcional</h3>
+                    <p>Cardio intenso y trabajo de fuerza usando técnicas de boxeo. Quema calorías sin contacto.</p>
+                    <p class="servicio-precio">$14.000 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horarios</a>
+                </div>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-funcional.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>Funcional</h3>
+                    <p>Movimientos que simulan la vida diaria para mejorar tu fuerza, equilibrio y coordinación.</p>
+                    <p class="servicio-precio">$13.500 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horarios</a>
+                </div>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-ninos.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>Funcional Niños</h3>
+                    <p>Clases lúdicas y seguras para fomentar la actividad física y el desarrollo motor de los más
+                        pequeños.</p>
+                    <p class="servicio-precio">$12.000 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horarios</a>
+                </div>
+            </div>
+
+            <div class="servicio-card">
+                <div class="servicio-imagen" style="background-image: url('assets/img/servicio-aparatos.jpg');"></div>
+                <div class="servicio-content">
+                    <h3>Sala de Aparatos</h3>
+                    <p>Acceso libre a nuestra moderna sala de pesas y cardio con equipos de última generación.</p>
+                    <p class="servicio-precio">$10.000 <span>/ mes</span></p>
+                    <a href="#horarios-clases" class="btn btn-detalle">Ver Horario General</a>
+                </div>
+            </div>
+
+            <div class="servicio-card personalizada-card" id="tarifas">
+                <div class="servicio-content" style="flex: 2;">
+                    <h3>Clase Personalizada (One-on-One)</h3>
+                    <p>Entrenamiento 100% adaptado a tus objetivos, horario y condición física. Logra resultados
+                        garantizados.</p>
+
+                    <h4 style="margin-top: 25px;">Nuestros Entrenadores Estrella:</h4>
+                    <div class="profesor-avatars">
+                        <div class="profesor-avatar-item">
+                            <img src="assets/img/coach-juan.jpg" alt="Juan Pérez">
+                            <p>Juan Pérez<br><span class="especialidad">Especialista en Fuerza</span></p>
+                        </div>
+                        <div class="profesor-avatar-item">
+                            <img src="assets/img/coach-maria.jpg" alt="María López">
+                            <p>María López<br><span class="especialidad">Rehabilitación y HIIT</span></p>
+                        </div>
+                        <div class="profesor-avatar-item">
+                            <img src="assets/img/coach-carlos.jpg" alt="Carlos Ruiz">
+                            <p>Carlos Ruiz<br><span class="especialidad">Coach de Cross Training</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="servicio-content"
+                    style="text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: #2a2a2a; border-left: 1px solid #ff4500;">
+                    <p style="color: var(--color-texto); font-size: 1.2em; margin-bottom: 10px;">¡Consulta por tu tarifa
+                        individual!</p>
+                    <a href="mailto:info@fitnesspro.com" class="btn btn-consultar-precio">Consultar Precios y
+                        Disponibilidad</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="horarios-clases" style="padding-top: 100px;">
+        <h2><i class="far fa-calendar-alt"></i> Horarios</h2>
+        <p style="text-align: center; margin-top: 10px; color: var(--color-secundario);">Puedes reservar tu cupo para
+            las clases desde tu panel de socio.</p>
+
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div class="horario-general-info">
+                <h4><i class="fas fa-dumbbell"></i> Horario de la Sala de Aparatos (Acceso Libre)</h4>
+                <p>Lunes a Viernes: **07:00 a 22:00** (Horario Corrido)</p>
+                <p>Sábados: **09:00 a 14:00**</p>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 50px; color: var(--color-acento);">Horario de Clases Grupales (50
+            minutos)</h3>
+
+        <div class="horarios-container">
+            <table class="horarios-table">
+                <thead>
+                    <tr>
+                        <th>Hora</th>
+                        <th>Lunes</th>
+                        <th>Martes</th>
+                        <th>Miércoles</th>
+                        <th>Jueves</th>
+                        <th>Viernes</th>
+                        <th>Sábado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>08:00</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="clase-hiit">HIIT</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="clase-hiit">HIIT</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="horario-liberado">Libre</td>
+                    </tr>
+                    <tr>
+                        <td>10:00</td>
+                        <td class="clase-boxeo">Boxeo Fun.</td>
+                        <td class="clase-funcional">Funcional</td>
+                        <td class="clase-boxeo">Boxeo Fun.</td>
+                        <td class="clase-funcional">Funcional</td>
+                        <td class="clase-boxeo">Boxeo Fun.</td>
+                        <td class="clase-funcional">Funcional</td>
+                    </tr>
+                    <tr>
+                        <td>18:00</td>
+                        <td class="clase-hiit">HIIT</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="clase-hiit">HIIT</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="clase-hiit">HIIT</td>
+                        <td class="horario-liberado">Libre</td>
+                    </tr>
+                    <tr>
+                        <td>20:00</td>
+                        <td class="clase-funcional">Funcional</td>
+                        <td class="clase-boxeo">Boxeo Fun.</td>
+                        <td class="clase-funcional">Funcional</td>
+                        <td class="clase-boxeo">Boxeo Fun.</td>
+                        <td class="clase-crossfit">CrossFit</td>
+                        <td class="horario-liberado">Cerrado</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="footer-grid">
+
+            <div class="footer-section footer-description">
+                <div class="logo">FITNESS PRO</div>
+                <p style="margin-top: 10px;">Tu gimnasio de confianza, dedicado a ayudarte a alcanzar tus objetivos de
+                    salud y rendimiento.</p>
+            </div>
+
+            <div class="footer-section footer-contact">
+                <h4>Contacto</h4>
+                <p>📞 Teléfono: +54 9 11 1234 5678</p>
+                <p>📧 Email: info@fitnesspro.com</p>
+                <p>📍 Dirección: Calle Ficticia 456, CABA</p>
+            </div>
+
+            <div class="footer-section footer-links">
+                <h4>Enlaces Útiles</h4>
+                <ul>
+                    <li><a href="pages/preguntas-frecuentes.html">Preguntas Frecuentes</a></li>
+                    <li><a href="#horarios-clases">Horarios de Clases</a></li>
+                    <li><a href="pages/politicas-privacidad.html">Políticas de Privacidad</a></li>
+                    <li><a href="pages/terminos-y-condiciones.html">Términos y Condiciones</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com" target="_blank" aria-label="TikTok"><i
+                            class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+
+        </div>
+        <div class="copyright">
+            &copy; 2025 FITNESS PRO. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
