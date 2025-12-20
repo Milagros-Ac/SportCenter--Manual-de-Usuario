@@ -18,14 +18,14 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
+
 app.use(cors());
 app.use(express.json());
 
-// Servir archivos estáticos del frontend
+
 app.use('/frontend', express.static(path.join(__dirname, '../frontend')));
 
-// Rutas
+
 app.use('/api/auth', authRoutes);
 app.use('/api/socios', socioRoutes);
 app.use('/api/clases', claseRoutes);
@@ -39,12 +39,11 @@ app.use('/api/pagos', pagosRoutes);
 app.use('/api/asistencias', require('./routes/asistenciaRoutes'));
 app.use('/api/notificaciones', require('./routes/notificacionRoutes'));
 
-// Ruta base (Landing Page)
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../index.html'));
 });
 
-// Iniciar servidor
+
 app.listen(PORT, () => {
     console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

@@ -1,23 +1,6 @@
 const mysql = require('mysql2/promise');
 const config = require('../config/config');
 
-// Create a pool instance if not already exported properly, 
-// but usually we want to reuse the one from config if possible. 
-// However, config.js in this project exports 'pool' directly? 
-// Let's check config.js again to be sure how to import it.
-// Looking at previous file views, config.js does NOT export 'pool'. 
-// It creates it but doesn't export it in the snippet I saw?
-// Wait, I saw config.js lines 1-15. It defined `const pool = ...` but I didn't see `module.exports = pool;`.
-// I should verify config.js exports before writing this file to avoid errors.
-// Actually, I'll just use the standard pattern here assuming I can fix config.js if needed, 
-// or I'll just create a new pool here if I have to, but reusing is better.
-// Let's assume standard `module.exports = pool` in config.js for now, or I'll check it quickly.
-
-// Actually, to be safe and fast, I will check config.js first.
-// But I can't do that and write in the same turn if I want to use the result.
-// I'll write the controller assuming `require('../config/config')` returns the pool. 
-// If config.js doesn't export it, I'll fix config.js in the next step.
-
 const pool = require('../config/config');
 
 exports.getAllSocios = async (req, res) => {
@@ -49,21 +32,16 @@ exports.getSocioByDni = async (req, res) => {
 exports.createSocio = async (req, res) => {
     try {
         const { nombre, apellido, dni, email, password } = req.body;
-        // Basic validation
         if (!nombre || !dni || !email) {
             return res.status(400).json({ message: 'Faltan datos obligatorios' });
         }
 
-        // Check if exists
         const [existing] = await pool.query('SELECT * FROM socios WHERE dni = ? OR email = ?', [dni, email]);
         if (existing.length > 0) {
             return res.status(409).json({ message: 'El socio ya existe (DNI o Email duplicado)' });
         }
 
-        // Insert (using plain text password as per current project state, though hashing is recommended)
-        // If password is not provided (e.g. staff registering someone), generate a default or handle it.
-        // For now, let's assume password is provided or set a default.
-        const pwd = password || dni; // Default password = DNI if not specified
+        const pwd = password || dni;
 
         const [result] = await pool.query(
             'INSERT INTO socios (nombre, apellido, dni, email, password) VALUES (?, ?, ?, ?, ?)',
@@ -77,21 +55,38 @@ exports.createSocio = async (req, res) => {
     }
 };
 
-// === UPDATE SOCIO ===
+
+
 exports.updateSocio = async (req, res) => {
     const { id } = req.params;
-    const { nombre, apellido, telefono, direccion, fecha_nacimiento,
-        estado, tipo_membresia, fecha_vencimiento, notas, email } = req.body;
+    const updates = req.body;
+
+    const allowedFields = [
+        'nombre', 'apellido', 'telefono', 'direccion',
+        'fecha_nacimiento', 'estado', 'tipo_membresia',
+        'fecha_vencimiento', 'notas', 'email'
+    ];
 
     try {
-        await pool.query(
-            `UPDATE socios SET nombre = ?, apellido = ?, telefono = ?, 
-             direccion = ?, fecha_nacimiento = ?, estado = ?, 
-             tipo_membresia = ?, fecha_vencimiento = ?, notas = ?, email = ? 
-             WHERE id = ?`,
-            [nombre, apellido, telefono, direccion, fecha_nacimiento,
-                estado, tipo_membresia, fecha_vencimiento, notas, email, id]
-        );
+        let fields = [];
+        let params = [];
+
+        for (const [key, value] of Object.entries(updates)) {
+            if (allowedFields.includes(key) && value !== undefined) {
+                fields.push(`${key} = ?`);
+                params.push(value);
+            }
+        }
+
+        if (fields.length === 0) {
+            return res.status(400).json({ message: 'No se proporcionaron datos válidos para actualizar' });
+        }
+
+        params.push(id);
+
+        const sql = `UPDATE socios SET ${fields.join(', ')} WHERE id = ?`;
+
+        await pool.query(sql, params);
         res.json({ message: 'Socio actualizado exitosamente' });
     } catch (error) {
         console.error(error);
@@ -99,7 +94,6 @@ exports.updateSocio = async (req, res) => {
     }
 };
 
-// === DELETE SOCIO ===
 exports.deleteSocio = async (req, res) => {
     const { id } = req.params;
     try {
@@ -111,7 +105,7 @@ exports.deleteSocio = async (req, res) => {
     }
 };
 
-// === GET PAGOS BY SOCIO ===
+
 exports.getPagosBySocio = async (req, res) => {
     const { id } = req.params;
     try {
@@ -130,13 +124,12 @@ exports.getPagosBySocio = async (req, res) => {
     }
 };
 
-// === CREATE PAGO ===
+
 exports.createPago = async (req, res) => {
     const { socio_id, monto, metodo_pago, tipo_membresia,
         periodo_inicio, periodo_fin, staff_id, notas } = req.body;
 
     try {
-        // Insert payment
         await pool.query(
             `INSERT INTO pagos (socio_id, monto, metodo_pago, tipo_membresia, 
              periodo_inicio, periodo_fin, staff_id, notas) 
@@ -145,7 +138,6 @@ exports.createPago = async (req, res) => {
                 periodo_inicio, periodo_fin, staff_id, notas]
         );
 
-        // Update member status and expiration
         await pool.query(
             `UPDATE socios SET estado = 'activo', tipo_membresia = ?, 
              fecha_vencimiento = ? WHERE id = ?`,
@@ -159,7 +151,6 @@ exports.createPago = async (req, res) => {
     }
 };
 
-// === SEARCH SOCIOS ===
 exports.searchSocios = async (req, res) => {
     const { query, estado, tipo_membresia, vencimiento } = req.query;
 
@@ -196,7 +187,6 @@ exports.searchSocios = async (req, res) => {
     }
 };
 
-// === GET ALL PAGOS ===
 exports.getAllPagos = async (req, res) => {
     try {
         const [pagos] = await pool.query(
@@ -214,7 +204,7 @@ exports.getAllPagos = async (req, res) => {
     }
 };
 
-// === REGISTER VISIT (CHECK-IN) ===
+
 exports.registerVisit = async (req, res) => {
     const { socio_id, tipo } = req.body;
     try {
@@ -229,7 +219,7 @@ exports.registerVisit = async (req, res) => {
     }
 };
 
-// === GET VISITAS BY SOCIO ===
+
 exports.getVisitasBySocio = async (req, res) => {
     const { id } = req.params;
     try {
@@ -244,11 +234,11 @@ exports.getVisitasBySocio = async (req, res) => {
     }
 };
 
-// === ENHANCED CHECK-IN SYSTEM ===
+
 
 const QRCode = require('qrcode');
 
-// Generate QR code for member
+
 exports.generateQRCode = async (req, res) => {
     const { id } = req.params;
 
@@ -259,13 +249,13 @@ exports.generateQRCode = async (req, res) => {
             return res.status(404).json({ message: 'Socio no encontrado' });
         }
 
-        // Generate unique QR data
+
         const qrData = `GYM-${id}-${Date.now()}`;
 
-        // Generate QR code as data URL
+
         const qrCodeUrl = await QRCode.toDataURL(qrData);
 
-        // Save QR code reference to database
+
         await pool.query('UPDATE socios SET qr_code = ? WHERE id = ?', [qrData, id]);
 
         res.json({ qr_code: qrData, qr_image: qrCodeUrl });
@@ -275,33 +265,43 @@ exports.generateQRCode = async (req, res) => {
     }
 };
 
-// Validate QR and check-in
+
 exports.checkInWithQR = async (req, res) => {
-    const { qr_code } = req.body;
+    const { qr_code, qrData } = req.body;
+    const identifier = qrData || qr_code;
+
+    if (!identifier) {
+        return res.status(400).json({ message: 'Debe proporcionar un DNI o código QR', access: false });
+    }
 
     try {
-        // Find member by QR code
-        const [socio] = await pool.query(
-            'SELECT * FROM socios WHERE qr_code = ?',
-            [qr_code]
+
+        let [socio] = await pool.query(
+            'SELECT * FROM socios WHERE qr_code = ? OR dni = ?',
+            [identifier, identifier]
         );
 
         if (!socio || socio.length === 0) {
-            return res.status(404).json({ message: 'QR inválido', access: false });
+            return res.status(404).json({ message: 'Socio no encontrado', access: false });
         }
 
         const member = socio[0];
 
-        // Check membership status
+
         if (member.estado !== 'activo') {
             return res.status(403).json({
                 message: 'Membresía inactiva',
                 access: false,
+                socio: {
+                    nombre: member.nombre,
+                    apellido: member.apellido,
+                    estado: member.estado
+                },
                 reason: 'Estado: ' + member.estado
             });
         }
 
-        // Check expiration date
+
         if (member.fecha_vencimiento) {
             const today = new Date();
             const vencimiento = new Date(member.fecha_vencimiento);
@@ -310,22 +310,26 @@ exports.checkInWithQR = async (req, res) => {
                 return res.status(403).json({
                     message: 'Membresía vencida',
                     access: false,
+                    socio: {
+                        nombre: member.nombre,
+                        apellido: member.apellido
+                    },
                     reason: 'Vencido el: ' + vencimiento.toLocaleDateString('es-AR')
                 });
             }
         }
 
-        // Register visit
+
         await pool.query(
-            `INSERT INTO visitas (socio_id, fecha, hora, tipo_acceso) 
-             VALUES (?, CURDATE(), CURTIME(), 'qr')`,
+            `INSERT INTO visitas (socio_id, fecha_hora, tipo) 
+             VALUES (?, NOW(), 'entrada')`,
             [member.id]
         );
 
         res.json({
             message: 'Acceso concedido',
             access: true,
-            member: {
+            socio: {
                 id: member.id,
                 nombre: member.nombre,
                 apellido: member.apellido,
@@ -339,7 +343,7 @@ exports.checkInWithQR = async (req, res) => {
     }
 };
 
-// Get visit history for a member
+
 exports.getVisitHistory = async (req, res) => {
     const { socio_id } = req.params;
     const { limit = 50 } = req.query;
@@ -359,18 +363,18 @@ exports.getVisitHistory = async (req, res) => {
     }
 };
 
-// Get visit statistics
+
 exports.getVisitStats = async (req, res) => {
     const { socio_id } = req.params;
 
     try {
-        // Total visits
+
         const [total] = await pool.query(
             'SELECT COUNT(*) as total FROM visitas WHERE socio_id = ?',
             [socio_id]
         );
 
-        // Visits this month
+
         const [thisMonth] = await pool.query(
             `SELECT COUNT(*) as total FROM visitas 
              WHERE socio_id = ? 
@@ -379,7 +383,7 @@ exports.getVisitStats = async (req, res) => {
             [socio_id]
         );
 
-        // Last visit
+
         const [lastVisit] = await pool.query(
             `SELECT fecha, hora FROM visitas 
              WHERE socio_id = ? 
@@ -388,7 +392,7 @@ exports.getVisitStats = async (req, res) => {
             [socio_id]
         );
 
-        // Visits per month (last 6 months)
+
         const [monthlyStats] = await pool.query(
             `SELECT DATE_FORMAT(fecha, '%Y-%m') as mes, COUNT(*) as visitas
              FROM visitas 
@@ -411,7 +415,7 @@ exports.getVisitStats = async (req, res) => {
     }
 };
 
-// Get all recent visits (for staff dashboard)
+
 exports.getRecentVisits = async (req, res) => {
     const { limit = 100 } = req.query;
 
@@ -431,20 +435,17 @@ exports.getRecentVisits = async (req, res) => {
     }
 };
 
-// Generate QR Code for member access
+
 exports.generateQR = async (req, res) => {
     const QRCode = require('qrcode');
 
     try {
-        // Get socio ID from JWT token (assuming middleware sets req.user)
-        // For now, we'll get it from query param or use a default approach
         const socioId = req.user?.id || req.query.socioId;
 
         if (!socioId) {
             return res.status(400).json({ message: 'ID de socio no proporcionado' });
         }
 
-        // Verify socio exists
         const [rows] = await pool.query('SELECT id, nombre, apellido FROM socios WHERE id = ?', [socioId]);
 
         if (rows.length === 0) {
@@ -454,18 +455,18 @@ exports.generateQR = async (req, res) => {
         const socio = rows[0];
         const timestamp = Date.now();
 
-        // Generate QR code data
+
         const qrData = `GYM-${socioId}-${timestamp}`;
 
-        // Generate QR code as base64 image
+
         const qrImage = await QRCode.toDataURL(qrData, {
             errorCorrectionLevel: 'H',
             type: 'image/png',
             width: 300,
             margin: 1,
             color: {
-                dark: '#000000',  // Black dots
-                light: '#FFFFFF'  // White background
+                dark: '#000000',
+                light: '#FFFFFF'
             }
         });
 
@@ -486,10 +487,10 @@ exports.generateQR = async (req, res) => {
     }
 };
 
-// Get authenticated socio profile
+
 exports.getSocioProfile = async (req, res) => {
     try {
-        const socioId = req.user.id; // From auth middleware
+        const socioId = req.user.id;
 
         const [rows] = await pool.query(
             'SELECT id, nombre, apellido, dni, email, telefono, tipo_membresia as membresia, estado, fecha_alta FROM socios WHERE id = ?',
@@ -507,13 +508,13 @@ exports.getSocioProfile = async (req, res) => {
     }
 };
 
-// Update authenticated socio profile
+
 exports.updateMyProfile = async (req, res) => {
     const socioId = req.user.id;
     const { email, telefono, password } = req.body;
 
     try {
-        // Build query dynamically based on provided fields
+
         let fields = [];
         let params = [];
 

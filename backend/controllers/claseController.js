@@ -10,7 +10,6 @@ const getAllClases = async (req, res) => {
 };
 
 const createClase = async (req, res) => {
-    // Adaptar datos del frontend a la estructura de la DB
     const {
         nombre,
         descripcion,
@@ -20,21 +19,18 @@ const createClase = async (req, res) => {
         capacidad,
         estado,
         instructor_id,
-        // Fallbacks
         horario,
         dias,
         profesor,
         cupo_maximo
     } = req.body;
 
-    // Mapeo de campos
     const dbNombre = nombre;
     const dbHorario = (hora_inicio && hora_fin) ? `${hora_inicio} - ${hora_fin}` : (horario || 'Por definir');
     const dbDias = dias_semana || dias || 'Por definir';
-    const dbProfesor = profesor || 'Por asignar'; // La DB espera un string, el frontend manda ID o null
+    const dbProfesor = profesor || 'Por asignar';
     const dbCupoMaximo = parseInt(capacidad) || parseInt(cupo_maximo) || 20;
 
-    // --- VALIDACIÓN DE DURACIÓN (Requisito: ~1 hora) ---
     if (hora_inicio && hora_fin) {
         const start = new Date(`1970-01-01T${hora_inicio}`);
         const end = new Date(`1970-01-01T${hora_fin}`);
@@ -80,7 +76,6 @@ const updateClase = async (req, res) => {
     const dbCupoMaximo = capacidad || cupo_maximo;
 
     try {
-        // Construir query dinámica para actualizar solo lo que se envía
         let fields = [];
         let values = [];
 

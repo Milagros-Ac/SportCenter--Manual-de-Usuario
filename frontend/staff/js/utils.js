@@ -1,5 +1,4 @@
-// === SISTEMA DE TOAST NOTIFICATIONS ===
-// === SISTEMA DE TOAST NOTIFICATIONS ===
+
 function showToast(message, type = 'info') {
     if (typeof Swal !== 'undefined') {
         const Toast = Swal.mixin({
@@ -21,7 +20,7 @@ function showToast(message, type = 'info') {
         return;
     }
 
-    // Fallback to custom toast if Swal is not loaded
+
     let container = document.getElementById('toast-container');
     if (!container) {
         container = document.createElement('div');
@@ -59,7 +58,7 @@ function showToast(message, type = 'info') {
     }, 4000);
 }
 
-// === HELPER PARA CONFIRMACIONES (SweetAlert2) ===
+
 async function confirmAction(message) {
     if (typeof Swal !== 'undefined') {
         const result = await Swal.fire({
@@ -77,16 +76,13 @@ async function confirmAction(message) {
     return confirm(message);
 }
 
-// === GESTIÓN DE FECHA Y HORA ===
+
 function updateDateTime() {
     const now = new Date();
     const dateOptions = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
     const timeOptions = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
 
-    // These IDs might need to be updated based on the new HTML or added to it if missing
-    // The new HTML doesn't seem to have explicit IDs for date/time in the header, 
-    // but we can look for them or add them if needed. 
-    // For now, let's keep the function safe.
+
     const dateElement = document.getElementById('current-date');
     const timeElement = document.getElementById('current-time');
 

@@ -26,11 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     throw new Error(data.message || 'Error en el login');
                 }
 
-                // Guardar datos en localStorage
+
                 localStorage.setItem('staffToken', data.token);
                 localStorage.setItem('staffUser', JSON.stringify(data.user));
 
-                // Redireccionar al dashboard
+
                 window.location.href = './dashboardstaff.html';
 
             } catch (error) {

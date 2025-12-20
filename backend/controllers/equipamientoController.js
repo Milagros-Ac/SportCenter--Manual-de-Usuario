@@ -62,7 +62,7 @@ const updateStatus = async (req, res) => {
     }
 };
 
-// === MANTENIMIENTO ===
+
 
 const scheduleMaintenance = async (req, res) => {
     const { equipo_id, fecha_programada, tipo, notas, prioridad } = req.body;
@@ -99,18 +99,18 @@ const completeMaintenance = async (req, res) => {
     try {
         await connection.beginTransaction();
 
-        // 1. Marcar programado como completado (si existe ID de programado)
+
         if (id) {
             await connection.query('UPDATE mantenimiento_programado SET estado = "completado" WHERE id = ?', [id]);
         }
 
-        // 2. Insertar en historial
+
         await connection.query(
             'INSERT INTO mantenimiento_historial (equipo_id, fecha_realizada, costo, tecnico, detalle, tipo) VALUES (?, CURDATE(), ?, ?, ?, ?)',
             [equipo_id, costo, tecnico, detalle, tipo]
         );
 
-        // 3. Actualizar equipo
+
         await connection.query(
             'UPDATE equipamiento SET ultimo_mantenimiento = CURDATE(), estado = "operativo" WHERE id = ?',
             [equipo_id]
@@ -128,7 +128,7 @@ const completeMaintenance = async (req, res) => {
 
 const getMaintenanceAlerts = async (req, res) => {
     try {
-        // Tareas vencidas o para los próximos 7 días
+
         const [rows] = await db.query(`
             SELECT m.*, e.nombre as equipo_nombre
             FROM mantenimiento_programado m
@@ -145,7 +145,7 @@ const getMaintenanceAlerts = async (req, res) => {
 
 const getCostAnalysis = async (req, res) => {
     try {
-        // Costos por mes (últimos 6 meses)
+
         const [rows] = await db.query(`
             SELECT 
                 DATE_FORMAT(fecha_realizada, '%Y-%m') as mes,

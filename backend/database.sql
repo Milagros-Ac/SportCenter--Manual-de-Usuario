@@ -21,9 +21,6 @@ CREATE TABLE staff (
     rol VARCHAR(50) DEFAULT 'staff'
 );
 
--- Insertar un usuario staff de prueba (password: admin123)
--- Nota: En producción las contraseñas deben estar hasheadas. Aquí se usa texto plano para simplificar el ejemplo inicial, 
--- pero se recomienda implementar bcrypt en el controlador.
 INSERT INTO staff (email, password, nombre, rol) VALUES 
 ('admin@fitnesspro.com', 'admin123', 'Administrador', 'admin')
 ON DUPLICATE KEY UPDATE email=email;

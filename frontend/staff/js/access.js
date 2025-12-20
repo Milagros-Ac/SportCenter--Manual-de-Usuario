@@ -1,4 +1,4 @@
-// Access Control Logic
+
 
 document.addEventListener('DOMContentLoaded', () => {
     const btnCheckin = document.getElementById('btn-checkin');
@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
         btnQrScan.addEventListener('click', simulateQRScan);
     }
 
-    // Allow Enter key in input
+
     if (inputCheckin) {
         inputCheckin.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') {
@@ -36,31 +36,21 @@ async function handleCheckIn(identifier) {
     const originalText = btnCheckin.innerHTML;
 
     try {
-        // Show loading state
+
         btnCheckin.disabled = true;
         btnCheckin.innerHTML = '<i class="animate-spin mr-2" data-lucide="loader-2"></i> Procesando...';
         if (typeof lucide !== 'undefined') lucide.createIcons();
 
-        // Call API
-        // Note: This endpoint might need to be created on the backend. 
-        // For now, we assume it exists or we mock it if it fails.
-        const response = await api.post('/access/checkin', { identifier });
 
-        showAccessResult(true, response.member || { nombre: 'Miembro', apellido: 'Desconocido' }, response.message || 'Bienvenido');
+        const response = await api.post('/socios/checkin/qr', { qrData: identifier });
+
+        showAccessResult(true, response.socio || { nombre: 'Miembro', apellido: 'Desconocido' }, response.message || 'Bienvenido');
         document.getElementById('checkin-input').value = '';
 
     } catch (error) {
         console.error('Check-in error:', error);
 
-        // If 404 or 403, show denied
-        // We can simulate a successful response for testing if the backend isn't ready
-        // UNCOMMENT FOR TESTING WITHOUT BACKEND:
-        /*
-        if (identifier === '123') {
-             showAccessResult(true, { nombre: 'Juan', apellido: 'Pérez', estado: 'Activo' }, 'Bienvenido al club');
-             return;
-        }
-        */
+
 
         showAccessResult(false, null, error.message || 'Acceso Denegado');
     } finally {

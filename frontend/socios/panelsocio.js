@@ -2,14 +2,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-// --- Constantes y Configuración ---
-const API_URL = 'http://localhost:3000/api';
-const ATTENDANCE_POINTS = 10;
-const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
-const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
-// --- Estado Global ---
+
+
 let db, auth, userId = null;
 let isAuthReady = false;
 let points = 0;
@@ -25,7 +20,7 @@ let sleepData = {
 };
 let weightChart, sleepChart;
 
-// --- Funciones de Utilidad ---
+
 const getTodayDateString = () => new Date().toISOString().split('T')[0];
 const getUserDocRef = (uid) => doc(db, 'artifacts', appId, 'users', uid);
 const generateRandomAccessCode = () => 'ID-' + Math.floor(100000 + Math.random() * 900000);
@@ -37,7 +32,7 @@ async function initializeFirebase() {
         // Check if config is valid
         if (!firebaseConfig || !firebaseConfig.projectId) {
             console.warn("Firebase config missing or invalid. Skipping Firebase initialization.");
-            isAuthReady = true; // Allow app to proceed without Firebase
+            isAuthReady = true;
             return;
         }
 
@@ -72,7 +67,7 @@ async function initializeFirebase() {
     }
 }
 
-// --- 2. Obtener Datos del Usuario (Firebase) ---
+
 async function fetchUserDataFirebase() {
     if (!db || !userId) return;
     const userDocRef = getUserDocRef(userId);
@@ -98,7 +93,7 @@ async function fetchUserDataFirebase() {
     }
 }
 
-// --- 3. Actualizar UI de Puntos ---
+
 function updatePointsUI() {
     const today = getTodayDateString();
     const pointsEl = document.getElementById('total-points');
@@ -125,7 +120,7 @@ function updatePointsUI() {
     }
 }
 
-// --- 4. Marcar Asistencia ---
+
 window.markAttendance = async function () {
     if (!isAuthReady || !userId) {
         showMessage("Usuario no autenticado. Espera un momento.");
@@ -155,7 +150,7 @@ window.markAttendance = async function () {
     }
 };
 
-// --- 5. Funcionalidad de Pestañas (Tabs) ---
+
 window.showTab = function (tabId) {
     document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
     document.querySelectorAll('.tab-button').forEach(button => {
@@ -171,21 +166,37 @@ window.showTab = function (tabId) {
     }
 };
 
-// --- 6. Acceso Digital (QR) ---
+
 window.fetchQRCode = async function () {
     const token = localStorage.getItem('token');
-    if (!token) return;
+    if (!token) {
+        console.warn('No token found, redirecting to login');
+        window.location.href = './loginsocio.html';
+        return;
+    }
 
     try {
         const res = await fetch(`${API_URL}/socios/qr`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
+
+        if (res.status === 403 || res.status === 401) {
+            console.warn('Token expired or invalid, redirecting to login');
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            alert('Tu sesión ha expirado. Por favor, inicia sesión nuevamente.');
+            window.location.href = './loginsocio.html';
+            return;
+        }
+
         if (res.ok) {
             const data = await res.json();
             const qrImage = document.getElementById('qr-image');
             const accessCode = document.getElementById('access-code');
             if (qrImage && data.qrCode) qrImage.src = data.qrCode;
             if (accessCode && data.qrData) accessCode.textContent = data.qrData;
+        } else {
+            console.error('Error fetching QR:', res.status, res.statusText);
         }
     } catch (error) {
         console.error('Error fetching QR:', error);
@@ -197,7 +208,7 @@ window.generateNewAccessCode = function () {
     showMessage('Actualizando código de acceso...');
 };
 
-// --- 7. Métodos de Pago ---
+
 window.updatePaymentMethodUI = function (radio) {
     const transferDetails = document.getElementById('transfer-details');
     document.querySelectorAll('.payment-option-label').forEach(label => {
@@ -225,8 +236,7 @@ window.savePaymentMethod = function () {
     }
 }
 
-// --- 8. Notificaciones ---
-// --- 8. Notificaciones (SweetAlert2) ---
+
 window.showMessage = function (text, type = 'success') {
     if (typeof Swal !== 'undefined') {
         const Toast = Swal.mixin({
@@ -262,7 +272,7 @@ window.showMessage = function (text, type = 'success') {
     }
 }
 
-// --- 9. Gráficos ---
+
 function initializeCharts() {
     const ctxWeight = document.getElementById('weightChart')?.getContext('2d');
     const ctxSleep = document.getElementById('sleepChart')?.getContext('2d');
@@ -419,14 +429,12 @@ window.showTab = function (tabName) {
     }
 };
 
-// --- 10. API FETCHING (REAL DATA) ---
 
-// Estado global para reservas
 let myReservations = [];
 let currentSocioId = null;
 let allClasses = []; // Store all classes for filtering
 
-// Fetch Clases
+
 async function fetchClasses() {
     try {
         const res = await fetch(`${API_URL}/clases`);
@@ -442,7 +450,7 @@ async function fetchClasses() {
     }
 }
 
-// --- Dark Mode and Filter Helpers ---
+
 function applySavedTheme() {
     const saved = localStorage.getItem('theme');
     if (saved === 'dark') {
@@ -511,8 +519,7 @@ function attachFilterListeners() {
     if (themeBtn) themeBtn.addEventListener('click', toggleDarkMode);
 }
 
-// --- End of Helpers ---
-// Fetch Mis Reservas
+
 async function fetchMyReservations() {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -558,7 +565,7 @@ async function fetchMyReservations() {
     }
 }
 
-// Renderizar Mis Reservas
+
 function renderMyReservations() {
     const container = document.getElementById('reservas-list');
     if (!container) return;
@@ -587,7 +594,7 @@ function renderMyReservations() {
     });
 }
 
-// Renderizar Clases Disponibles
+
 function renderClasses(clases) {
     const container = document.getElementById('clases-list');
     if (!container) return;
@@ -648,7 +655,7 @@ function renderClasses(clases) {
     container.appendChild(ul);
 }
 
-// Reservar Clase
+
 window.reserveClass = async function (claseId) {
     const token = localStorage.getItem('token');
     if (!token || !currentSocioId) {
@@ -683,7 +690,7 @@ window.reserveClass = async function (claseId) {
     }
 }
 
-// Cancelar Reserva
+
 window.cancelReservation = async function (inscripcionId) {
     const token = localStorage.getItem('token');
     if (!token) {
@@ -729,7 +736,6 @@ window.cancelReservation = async function (inscripcionId) {
     }
 }
 
-// Fetch Pagos (Historial)
 async function fetchPayments() {
     console.log('[DEBUG] fetchPayments called');
     const token = localStorage.getItem('token');
@@ -1512,7 +1518,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const qrContainer = document.getElementById('qrcode-manual');
     if (qrContainer && typeof QRCode !== 'undefined') {
         new QRCode(qrContainer, {
-            text: "https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md",
+            text: "https://github.com/Milagros-Ac/SportCenter--Manual-de-Usuario/blob/main/MANUAL_USUARIO.md",
             width: 100,
             height: 100,
             colorDark: "#000000",

@@ -23,7 +23,7 @@ function renderPagos(pagos) {
         return;
     }
 
-    // Show last 20
+
     listContainer.innerHTML = pagos.slice(0, 20).map(p => `
         <div class="p-3 border border-gray-200 rounded bg-white flex justify-between items-center">
             <div>
@@ -49,7 +49,7 @@ function updateFinanceStats(pagos) {
     const total = pagos.reduce((sum, p) => sum + parseFloat(p.monto), 0);
     totalEl.textContent = formatCurrency(total);
 
-    // Count this month
+
     const now = new Date();
     const thisMonth = pagos.filter(p => {
         const d = new Date(p.fecha_pago);
@@ -57,7 +57,7 @@ function updateFinanceStats(pagos) {
     });
     countEl.textContent = thisMonth.length;
 
-    // Popular method
+
     const methods = {};
     pagos.forEach(p => {
         methods[p.metodo_pago] = (methods[p.metodo_pago] || 0) + 1;
@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-pagos');
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
-            // Client side filter for now
+
             const term = e.target.value.toLowerCase();
             const items = document.querySelectorAll('#pagos-list > div');
             items.forEach(item => {
@@ -120,13 +120,13 @@ async function exportPagosPDF() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
 
-        // Header
+
         doc.setFontSize(18);
         doc.text('Reporte de Pagos', 14, 22);
         doc.setFontSize(11);
         doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 14, 30);
 
-        // Fetch all payments for the report
+
         const pagos = await api.get('/pagos');
 
         const tableData = pagos.map(p => [

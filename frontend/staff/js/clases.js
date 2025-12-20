@@ -50,17 +50,16 @@ function renderClases(clases) {
 async function handleClassSubmit(event) {
     event.preventDefault();
 
-    // Note: HTML has datetime-local, but backend might expect separate fields or a string
+
     const horarioInput = document.getElementById('clase-horario').value;
-    // For simplicity, let's just send what we have and adapt backend or frontend as needed.
-    // The backend `create_clases_table` has `horario` VARCHAR(100).
+
 
     const data = {
         nombre: document.getElementById('clase-nombre').value,
         profesor: document.getElementById('clase-entrenador').options[document.getElementById('clase-entrenador').selectedIndex]?.text || '',
-        horario: horarioInput.replace('T', ' '), // Simple format
+        horario: horarioInput.replace('T', ' '),
         cupo_maximo: document.getElementById('clase-capacidad').value,
-        dias: 'Lunes, Miércoles, Viernes' // Placeholder, HTML needs a days selector
+        dias: 'Lunes, Miércoles, Viernes'
     };
 
     const editId = document.getElementById('form-clase').dataset.editId;
@@ -86,7 +85,7 @@ async function handleClassSubmit(event) {
 function openEditClassModal(clase) {
     document.getElementById('clase-nombre').value = clase.nombre;
     document.getElementById('clase-capacidad').value = clase.cupo_maximo;
-    // Set other fields...
+
 
     document.getElementById('form-clase').dataset.editId = clase.id;
     document.getElementById('modal-clase').classList.remove('hidden');

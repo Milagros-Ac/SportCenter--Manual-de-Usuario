@@ -54,8 +54,8 @@ async function handleEntrenadorSubmit(event) {
         nombre: document.getElementById('entrenador-nombre').value + ' ' + document.getElementById('entrenador-apellido').value,
         email: document.getElementById('entrenador-email').value,
         rol: document.getElementById('entrenador-especialidad').value || 'staff',
-        // password: '...' // Backend might generate one or we need to ask
-        password: 'password123' // Default
+
+        password: 'password123'
     };
 
     try {

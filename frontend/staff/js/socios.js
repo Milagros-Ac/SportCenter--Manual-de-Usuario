@@ -60,8 +60,6 @@ function filterSocios() {
 async function handleSocioSubmit(event) {
     event.preventDefault();
 
-    // Note: The HTML form needs a DNI field, assuming it will be added.
-    // If not present, we might need to handle it or alert the user.
     const dniInput = document.getElementById('socio-dni');
 
     const data = {
@@ -70,23 +68,17 @@ async function handleSocioSubmit(event) {
         email: document.getElementById('socio-email').value,
         telefono: document.getElementById('socio-telefono').value,
         estado: document.getElementById('socio-estado').value,
-        dni: dniInput ? dniInput.value : '' // Fallback if not in HTML yet
+        dni: dniInput ? dniInput.value : ''
     };
 
-    // Basic validation
     if (!data.nombre || !data.apellido || !data.email) {
         showToast('Por favor complete los campos obligatorios', 'error');
         return;
     }
 
-    // If DNI is missing (because HTML doesn't have it), we can't create a valid member for the backend usually
     if (!data.dni) {
-        // Try to generate a fake one or alert? 
-        // For now, let's alert if it's missing, or maybe the user will add it to HTML.
-        // I will assume I'll fix the HTML to include DNI.
     }
 
-    // Check if we are editing or creating
     const editId = document.getElementById('form-socio').dataset.editId;
 
     try {
@@ -94,7 +86,6 @@ async function handleSocioSubmit(event) {
             await api.put(`/socios/${editId}`, data);
             showToast('Socio actualizado exitosamente', 'success');
         } else {
-            // Default password for new users
             data.password = data.dni || '123456';
             await api.post('/socios', data);
             showToast('Socio creado exitosamente', 'success');
@@ -116,13 +107,11 @@ function openEditMemberModal(member) {
     document.getElementById('socio-telefono').value = member.telefono || '';
     document.getElementById('socio-estado').value = member.estado || 'Activo';
 
-    // If DNI field exists
     const dniInput = document.getElementById('socio-dni');
     if (dniInput) dniInput.value = member.dni;
 
     document.getElementById('form-socio').dataset.editId = member.id;
 
-    // Update modal title
     document.querySelector('#modal-socio h3').textContent = 'Editar Miembro';
 
     document.getElementById('modal-socio').classList.remove('hidden');
@@ -144,18 +133,15 @@ async function deleteMember(id) {
 
 function closeModal(modalId) {
     document.getElementById(modalId).classList.add('hidden');
-    // Reset form if it exists inside
     const form = document.querySelector(`#${modalId} form`);
     if (form) {
         form.reset();
         delete form.dataset.editId;
-        // Reset title if needed
         const title = document.querySelector(`#${modalId} h3`);
         if (title && modalId === 'modal-socio') title.textContent = 'Nuevo Miembro';
     }
 }
 
-// Initialize listeners
 document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.getElementById('search-socios');
     if (searchInput) searchInput.addEventListener('input', filterSocios);

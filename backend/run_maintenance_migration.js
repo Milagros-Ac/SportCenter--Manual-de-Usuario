@@ -9,7 +9,7 @@ async function runMigration() {
         const sqlPath = path.join(__dirname, 'migrations', 'maintenance_module.sql');
         const sql = fs.readFileSync(sqlPath, 'utf8');
 
-        // Split queries by semicolon, filtering out empty lines
+
         const queries = sql.split(';').filter(query => query.trim().length > 0);
 
         for (const query of queries) {

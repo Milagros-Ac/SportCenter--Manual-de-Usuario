@@ -7,7 +7,7 @@ async function runMigration() {
         const sqlPath = path.join(__dirname, 'migrations', 'new_features.sql');
         const sql = fs.readFileSync(sqlPath, 'utf8');
 
-        // Split by semicolon to run multiple statements
+
         const statements = sql.split(';').filter(stmt => stmt.trim() !== '');
 
         for (const statement of statements) {

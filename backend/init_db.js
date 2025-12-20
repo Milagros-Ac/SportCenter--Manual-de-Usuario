@@ -7,12 +7,12 @@ dotenv.config();
 
 async function initDB() {
     try {
-        // Connect without database selected to ensure we can create it
+
         const connection = await mysql.createConnection({
             host: process.env.DB_HOST || 'localhost',
             user: process.env.DB_USER || 'root',
             password: process.env.DB_PASSWORD || 'root',
-            multipleStatements: true // Enable multiple statements
+            multipleStatements: true
         });
 
         console.log('Conectado a MySQL...');

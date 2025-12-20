@@ -1,6 +1,4 @@
-// CRM & Marketing Logic
 
-// --- Templates ---
 async function loadTemplates() {
     const listContainer = document.getElementById('templates-list');
     if (!listContainer) return;
@@ -50,7 +48,7 @@ function renderTemplates(templates) {
     if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-// --- Campaigns ---
+
 async function sendCampaign(event) {
     event.preventDefault();
 
@@ -80,7 +78,7 @@ async function sendCampaign(event) {
     }
 }
 
-// --- History ---
+
 async function loadHistory() {
     const listContainer = document.getElementById('history-list');
     if (!listContainer) return;
@@ -144,7 +142,7 @@ function getStatusColorCRM(status) {
     }
 }
 
-// --- Template Modal ---
+
 function openAddTemplateModal() {
     const modal = document.getElementById('modal-template');
     const form = document.getElementById('form-template');
@@ -204,8 +202,7 @@ async function deleteTemplate(id) {
 }
 
 async function openEditTemplateModal(id) {
-    // Fetch details logic similar to inventory
-    // For now assuming we can get it from list or fetch
+
     try {
         const templates = await api.get('/crm/templates');
         const t = templates.find(item => item.id == id);
@@ -226,34 +223,29 @@ async function openEditTemplateModal(id) {
     }
 }
 
-// --- Tabs Logic ---
-function switchCRMTab(tabName) {
-    // Hide all tab contents
-    ['templates', 'campaigns', 'history'].forEach(t => {
-        document.getElementById(`crm-tab-${t}`).classList.add('hidden');
-        document.getElementById(`btn-tab-${t}`).classList.remove('border-b-2', 'border-[#ff4500]', 'text-[#ff4500]');
-        document.getElementById(`btn-tab-${t}`).classList.add('text-gray-500');
-    });
 
-    // Show selected
+function switchCRMTab(tabName) {
+
+
+
     document.getElementById(`crm-tab-${tabName}`).classList.remove('hidden');
     document.getElementById(`btn-tab-${tabName}`).classList.add('border-b-2', 'border-[#ff4500]', 'text-[#ff4500]');
     document.getElementById(`btn-tab-${tabName}`).classList.remove('text-gray-500');
 
-    // Load data
+
     if (tabName === 'templates') loadTemplates();
     if (tabName === 'history') loadHistory();
 }
 
-// --- Initialization ---
+
 document.addEventListener('DOMContentLoaded', () => {
-    // Tabs listeners
+
     ['templates', 'campaigns', 'history'].forEach(t => {
         const btn = document.getElementById(`btn-tab-${t}`);
         if (btn) btn.addEventListener('click', () => switchCRMTab(t));
     });
 
-    // Template Modal
+
     const btnAddTpl = document.getElementById('btn-add-template');
     if (btnAddTpl) btnAddTpl.addEventListener('click', openAddTemplateModal);
 
@@ -263,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const formTpl = document.getElementById('form-template');
     if (formTpl) formTpl.addEventListener('submit', handleTemplateSubmit);
 
-    // Campaign Form
+
     const formCamp = document.getElementById('form-campaign');
     if (formCamp) formCamp.addEventListener('submit', sendCampaign);
 });

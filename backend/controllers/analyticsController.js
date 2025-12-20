@@ -1,9 +1,7 @@
 const pool = require('../config/config');
 
-// Revenue Analytics
 exports.getRevenueAnalytics = async (req, res) => {
     try {
-        // Monthly revenue
         const [monthlyRevenue] = await pool.query(`
             SELECT 
                 DATE_FORMAT(fecha_pago, '%Y-%m') as periodo,
@@ -16,18 +14,17 @@ exports.getRevenueAnalytics = async (req, res) => {
             ORDER BY periodo ASC
         `);
 
-        // Revenue by membership type
         const [revenueByType] = await pool.query(`
             SELECT 
-                tipo_membresia,
-                SUM(monto) as total,
+                s.tipo_membresia,
+                SUM(p.monto) as total,
                 COUNT(*) as cantidad
-            FROM pagos
-            WHERE fecha_pago >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-            GROUP BY tipo_membresia
+            FROM pagos p
+            JOIN socios s ON p.socio_id = s.id
+            WHERE p.fecha_pago >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
+            GROUP BY s.tipo_membresia
         `);
 
-        // Revenue by payment method
         const [revenueByMethod] = await pool.query(`
             SELECT 
                 metodo_pago,
@@ -49,40 +46,36 @@ exports.getRevenueAnalytics = async (req, res) => {
     }
 };
 
-// Attendance Analytics
 exports.getAttendanceAnalytics = async (req, res) => {
     try {
-        // Daily attendance trend (last 30 days)
         const [dailyAttendance] = await pool.query(`
             SELECT 
-                DATE(fecha) as dia,
+                DATE(fecha_hora) as dia,
                 COUNT(*) as visitas,
                 COUNT(DISTINCT socio_id) as socios_unicos
             FROM visitas
-            WHERE fecha >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+            WHERE fecha_hora >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
             GROUP BY dia
             ORDER BY dia ASC
         `);
 
-        // Peak hours
         const [peakHours] = await pool.query(`
             SELECT 
-                HOUR(hora) as hora,
+                HOUR(fecha_hora) as hora,
                 COUNT(*) as visitas
             FROM visitas
-            WHERE fecha >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
+            WHERE fecha_hora >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)
             GROUP BY hora
             ORDER BY hora ASC
         `);
 
-        // Attendance by day of week
         const [attendanceByDay] = await pool.query(`
             SELECT 
-                DAYNAME(fecha) as dia_semana,
-                DAYOFWEEK(fecha) as dia_num,
+                DAYNAME(fecha_hora) as dia_semana,
+                DAYOFWEEK(fecha_hora) as dia_num,
                 COUNT(*) as visitas
             FROM visitas
-            WHERE fecha >= DATE_SUB(CURDATE(), INTERVAL 60 DAY)
+            WHERE fecha_hora >= DATE_SUB(CURDATE(), INTERVAL 60 DAY)
             GROUP BY dia_semana, dia_num
             ORDER BY dia_num
         `);
@@ -98,21 +91,18 @@ exports.getAttendanceAnalytics = async (req, res) => {
     }
 };
 
-// Member Analytics & Retention
 exports.getMemberAnalytics = async (req, res) => {
     try {
-        // Active members trend
         const [membersTrend] = await pool.query(`
             SELECT 
-                DATE_FORMAT(fecha_inscripcion, '%Y-%m') as mes,
+                DATE_FORMAT(fecha_alta, '%Y-%m') as mes,
                 COUNT(*) as nuevos_socios
             FROM socios
-            WHERE fecha_inscripcion >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
+            WHERE fecha_alta >= DATE_SUB(CURDATE(), INTERVAL 12 MONTH)
             GROUP BY mes
             ORDER BY mes ASC
         `);
 
-        // Members by type
         const [membersByType] = await pool.query(`
             SELECT 
                 tipo_membresia,
@@ -122,7 +112,6 @@ exports.getMemberAnalytics = async (req, res) => {
             GROUP BY tipo_membresia
         `);
 
-        // Retention rate calculation
         const [retention] = await pool.query(`
             SELECT 
                 COUNT(DISTINCT CASE 
@@ -143,7 +132,6 @@ exports.getMemberAnalytics = async (req, res) => {
             ? ((retention[0].total_renovados / retention[0].total_vencidos) * 100).toFixed(2)
             : 0;
 
-        // Members by status
         const [membersByStatus] = await pool.query(`
             SELECT 
                 estado,
@@ -168,10 +156,8 @@ exports.getMemberAnalytics = async (req, res) => {
     }
 };
 
-// Class Analytics
 exports.getClassAnalytics = async (req, res) => {
     try {
-        // Most popular classes (by enrollment)
         const [popularClasses] = await pool.query(`
             SELECT 
                 c.nombre,
@@ -187,7 +173,6 @@ exports.getClassAnalytics = async (req, res) => {
             LIMIT 10
         `);
 
-        // Attendance rate by class
         const [attendanceRate] = await pool.query(`
             SELECT 
                 c.nombre,
@@ -213,10 +198,8 @@ exports.getClassAnalytics = async (req, res) => {
     }
 };
 
-// Revenue Projections
 exports.getRevenueProjections = async (req, res) => {
     try {
-        // Get last 6 months average
         const [avgRevenue] = await pool.query(`
             SELECT 
                 AVG(monthly_total) as promedio_mensual,
@@ -231,7 +214,6 @@ exports.getRevenueProjections = async (req, res) => {
             ) as monthly_data
         `);
 
-        // Active members expected to renew
         const [expectedRenewals] = await pool.query(`
             SELECT 
                 COUNT(*) as total,
@@ -248,13 +230,12 @@ exports.getRevenueProjections = async (req, res) => {
         const baseProjection = avgRevenue[0].promedio_mensual || 10000;
         const renewalIncome = expectedRenewals[0].ingreso_estimado || 0;
 
-        // Project next 6 months with growth assumptions
         const projections = [];
         for (let i = 1; i <= 6; i++) {
             const month = new Date();
             month.setMonth(month.getMonth() + i);
 
-            const growthFactor = 1 + (0.03 * i); // 3% growth compound
+            const growthFactor = 1 + (0.03 * i);
 
             projections.push({
                 mes: month.toISOString().slice(0, 7),
@@ -276,16 +257,14 @@ exports.getRevenueProjections = async (req, res) => {
     }
 };
 
-// Comparative Analytics (Month-to-Month, Year-to-Year)
 exports.getComparativeAnalytics = async (req, res) => {
     try {
-        // Current month vs last month
         const [monthComparison] = await pool.query(`
             SELECT 
                 'Este Mes' as periodo,
-                (SELECT COUNT(*) FROM socios WHERE MONTH(fecha_inscripcion) = MONTH(CURDATE()) AND YEAR(fecha_inscripcion) = YEAR(CURDATE())) as nuevos_socios,
+                (SELECT COUNT(*) FROM socios WHERE MONTH(fecha_alta) = MONTH(CURDATE()) AND YEAR(fecha_alta) = YEAR(CURDATE())) as nuevos_socios,
                 COALESCE(SUM(monto), 0) as ingresos_totales,
-                (SELECT COUNT(*) FROM visitas WHERE MONTH(fecha) = MONTH(CURDATE()) AND YEAR(fecha) = YEAR(CURDATE())) as visitas
+                (SELECT COUNT(*) FROM visitas WHERE MONTH(fecha_hora) = MONTH(CURDATE()) AND YEAR(fecha_hora) = YEAR(CURDATE())) as visitas
             FROM pagos
             WHERE MONTH(fecha_pago) = MONTH(CURDATE()) AND YEAR(fecha_pago) = YEAR(CURDATE())
             
@@ -293,15 +272,14 @@ exports.getComparativeAnalytics = async (req, res) => {
             
             SELECT 
                 'Mes Anterior' as periodo,
-                (SELECT COUNT(*) FROM socios WHERE MONTH(fecha_inscripcion) = MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) AND YEAR(fecha_inscripcion) = YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))) as nuevos_socios,
+                (SELECT COUNT(*) FROM socios WHERE MONTH(fecha_alta) = MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) AND YEAR(fecha_alta) = YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))) as nuevos_socios,
                 COALESCE(SUM(monto), 0) as ingresos_totales,
-                (SELECT COUNT(*) FROM visitas WHERE MONTH(fecha) = MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) AND YEAR(fecha) = YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))) as visitas
+                (SELECT COUNT(*) FROM visitas WHERE MONTH(fecha_hora) = MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) AND YEAR(fecha_hora) = YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))) as visitas
             FROM pagos
             WHERE MONTH(fecha_pago) = MONTH(DATE_SUB(CURDATE(), INTERVAL 1 MONTH)) 
             AND YEAR(fecha_pago) = YEAR(DATE_SUB(CURDATE(), INTERVAL 1 MONTH))
         `);
 
-        // Year-to-year comparison
         const [yearComparison] = await pool.query(`
             SELECT 
                 YEAR(fecha_pago) as año,
@@ -324,17 +302,14 @@ exports.getComparativeAnalytics = async (req, res) => {
     }
 };
 
-// Key Metrics Summary
 exports.getKeyMetrics = async (req, res) => {
     try {
-        // Today's visits
         const [todayVisits] = await pool.query(`
             SELECT COUNT(*) as total
             FROM visitas
-            WHERE DATE(fecha) = CURDATE()
+            WHERE DATE(fecha_hora) = CURDATE()
         `);
 
-        // This month's revenue
         const [monthRevenue] = await pool.query(`
             SELECT COALESCE(SUM(monto), 0) as total
             FROM pagos
@@ -342,14 +317,12 @@ exports.getKeyMetrics = async (req, res) => {
             AND YEAR(fecha_pago) = YEAR(CURDATE())
         `);
 
-        // Active members
         const [activeMembers] = await pool.query(`
             SELECT COUNT(*) as total
             FROM socios
             WHERE estado = 'activo'
         `);
 
-        // Last month revenue for comparison
         const [lastMonthRevenue] = await pool.query(`
             SELECT COALESCE(SUM(monto), 0) as total
             FROM pagos

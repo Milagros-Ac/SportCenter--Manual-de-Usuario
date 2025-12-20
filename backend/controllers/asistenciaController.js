@@ -1,13 +1,11 @@
 const db = require('../config/config');
 
-// Registrar asistencia
 exports.registerAttendance = async (req, res) => {
-    const socioId = req.user.id; // From auth middleware
+    const socioId = req.user.id;
     const today = new Date().toISOString().split('T')[0];
-    const now = new Date().toLocaleTimeString('it-IT'); // HH:MM:SS format
+    const now = new Date().toLocaleTimeString('it-IT');
 
     try {
-        // Check if already registered today
         const [existing] = await db.query(
             'SELECT * FROM asistencias WHERE socio_id = ? AND fecha = ?',
             [socioId, today]
@@ -29,7 +27,6 @@ exports.registerAttendance = async (req, res) => {
     }
 };
 
-// Obtener historial de asistencias
 exports.getMyAttendances = async (req, res) => {
     const socioId = req.user.id;
 
@@ -45,7 +42,6 @@ exports.getMyAttendances = async (req, res) => {
     }
 };
 
-// Obtener estadísticas de asistencia
 exports.getAttendanceStats = async (req, res) => {
     const socioId = req.user.id;
     const today = new Date();
@@ -53,14 +49,11 @@ exports.getAttendanceStats = async (req, res) => {
     const currentYear = today.getFullYear();
 
     try {
-        // Total asistencias este mes
         const [monthStats] = await db.query(
             'SELECT COUNT(*) as total FROM asistencias WHERE socio_id = ? AND MONTH(fecha) = ? AND YEAR(fecha) = ?',
             [socioId, currentMonth, currentYear]
         );
 
-        // Racha actual (cálculo simplificado)
-        // En una implementación real, esto requeriría una query más compleja o procesamiento en JS
         const [lastAttendances] = await db.query(
             'SELECT fecha FROM asistencias WHERE socio_id = ? ORDER BY fecha DESC LIMIT 30',
             [socioId]
@@ -68,8 +61,6 @@ exports.getAttendanceStats = async (req, res) => {
 
         let streak = 0;
         if (lastAttendances.length > 0) {
-            // Lógica simple de racha: contar días consecutivos hacia atrás desde hoy o ayer
-            // Esto es un placeholder, la lógica de racha exacta puede ser compleja
             streak = calculateStreak(lastAttendances);
         }
 
@@ -90,14 +81,10 @@ function calculateStreak(dates) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    // Check if the most recent attendance is today or yesterday
-    const lastDate = new Date(dates[0].fecha);
-    lastDate.setHours(0, 0, 0, 0);
-
     const diffTime = Math.abs(today - lastDate);
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
 
-    if (diffDays > 1) return 0; // Streak broken if last attendance was before yesterday
+    if (diffDays > 1) return 0;
 
     streak = 1;
     for (let i = 0; i < dates.length - 1; i++) {

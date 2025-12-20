@@ -1,11 +1,9 @@
 const pool = require('../config/config');
 
-// Enroll member in class
 exports.enrollMember = async (req, res) => {
     const { socio_id, clase_id } = req.body;
 
     try {
-        // Check class capacity
         const [clase] = await pool.query(
             'SELECT cupo_actual, cupo_maximo, estado FROM clases WHERE id = ?',
             [clase_id]
@@ -23,13 +21,11 @@ exports.enrollMember = async (req, res) => {
             return res.status(400).json({ message: 'Cupo lleno' });
         }
 
-        // Enroll member
         await pool.query(
             'INSERT INTO inscripciones (socio_id, clase_id) VALUES (?, ?)',
             [socio_id, clase_id]
         );
 
-        // Update class capacity
         await pool.query(
             'UPDATE clases SET cupo_actual = cupo_actual + 1 WHERE id = ?',
             [clase_id]
@@ -46,12 +42,10 @@ exports.enrollMember = async (req, res) => {
     }
 };
 
-// Cancel enrollment
 exports.cancelEnrollment = async (req, res) => {
     const { id } = req.params;
 
     try {
-        // Get enrollment data and class details
         const [enrollment] = await pool.query(
             `SELECT i.socio_id, i.clase_id, i.estado, c.dias, c.horario 
              FROM inscripciones i
@@ -68,7 +62,6 @@ exports.cancelEnrollment = async (req, res) => {
             return res.status(400).json({ message: 'Ya está cancelada' });
         }
 
-        // --- CANCELLATION POLICY CHECK ---
         const nextClassDate = getNextClassDate(enrollment[0].dias, enrollment[0].horario);
 
         if (nextClassDate) {
@@ -81,21 +74,17 @@ exports.cancelEnrollment = async (req, res) => {
                 });
             }
         }
-        // ---------------------------------
 
-        // Remove any existing 'cancelado' record for this user/class to prevent duplicate entry error
         await pool.query(
             'DELETE FROM inscripciones WHERE socio_id = ? AND clase_id = ? AND estado = "cancelado"',
             [enrollment[0].socio_id, enrollment[0].clase_id]
         );
 
-        // Update enrollment status
         await pool.query(
             'UPDATE inscripciones SET estado = "cancelado" WHERE id = ?',
             [id]
         );
 
-        // Decrease class capacity
         await pool.query(
             'UPDATE clases SET cupo_actual = GREATEST(cupo_actual - 1, 0) WHERE id = ?',
             [enrollment[0].clase_id]
@@ -108,7 +97,6 @@ exports.cancelEnrollment = async (req, res) => {
     }
 };
 
-// Helper to calculate next class date
 function getNextClassDate(daysStr, timeStr) {
     if (!daysStr || !timeStr) return null;
 
@@ -117,11 +105,9 @@ function getNextClassDate(daysStr, timeStr) {
         'Jueves': 4, 'Viernes': 5, 'Sábado': 6
     };
 
-    // Parse time (e.g. "10:00 - 11:00" -> "10:00")
     const startTime = timeStr.split(' - ')[0];
     const [hours, minutes] = startTime.split(':').map(Number);
 
-    // Parse days (e.g. "Lunes, Miércoles")
     const classDays = daysStr.split(',').map(d => daysMap[d.trim()]).filter(d => d !== undefined);
 
     if (classDays.length === 0) return null;
@@ -129,10 +115,8 @@ function getNextClassDate(daysStr, timeStr) {
     const now = new Date();
     const currentDay = now.getDay();
 
-    // Find next occurrence
     let daysUntilNext = -1;
 
-    // Check if there is a class later today
     if (classDays.includes(currentDay)) {
         const potentialNext = new Date(now);
         potentialNext.setHours(hours, minutes, 0, 0);
@@ -141,7 +125,6 @@ function getNextClassDate(daysStr, timeStr) {
         }
     }
 
-    // Find next day
     for (let i = 1; i <= 7; i++) {
         const nextDayIndex = (currentDay + i) % 7;
         if (classDays.includes(nextDayIndex)) {
@@ -160,7 +143,6 @@ function getNextClassDate(daysStr, timeStr) {
     return null;
 }
 
-// Get class members
 exports.getClassMembers = async (req, res) => {
     const { clase_id } = req.params;
 
@@ -181,7 +163,6 @@ exports.getClassMembers = async (req, res) => {
     }
 };
 
-// Mark attendance
 exports.markAttendance = async (req, res) => {
     const { inscripcion_id, socio_id, clase_id, fecha, presente } = req.body;
 
@@ -199,7 +180,6 @@ exports.markAttendance = async (req, res) => {
     }
 };
 
-// Get attendance for a class on a date
 exports.getClassAttendance = async (req, res) => {
     const { clase_id, fecha } = req.params;
 
@@ -219,7 +199,6 @@ exports.getClassAttendance = async (req, res) => {
     }
 };
 
-// Get member attendance history
 exports.getMemberAttendance = async (req, res) => {
     const { socio_id } = req.params;
 
@@ -240,7 +219,6 @@ exports.getMemberAttendance = async (req, res) => {
     }
 };
 
-// Get member's enrolled classes
 exports.getMemberClasses = async (req, res) => {
     const { socio_id } = req.params;
 

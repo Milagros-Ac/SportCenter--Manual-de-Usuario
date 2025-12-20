@@ -1,6 +1,6 @@
 const db = require('../config/config');
 
-// Obtener todos los pagos (con datos del socio)
+
 const getAllPagos = async (req, res) => {
     try {
         const [rows] = await db.query(`
@@ -15,7 +15,7 @@ const getAllPagos = async (req, res) => {
     }
 };
 
-// Registrar un nuevo pago
+
 const createPago = async (req, res) => {
     const { socio_id, monto, concepto, metodo_pago, estado } = req.body;
 
@@ -36,7 +36,7 @@ const createPago = async (req, res) => {
     }
 };
 
-// Obtener pagos de un socio específico
+
 const getPagosBySocio = async (req, res) => {
     const { id } = req.params;
     try {
@@ -47,25 +47,25 @@ const getPagosBySocio = async (req, res) => {
     }
 };
 
-// Create payment for authenticated user
+
 const createPaymentForUser = async (req, res) => {
     const { monto, metodo_pago, concepto } = req.body;
-    const socioId = req.user.id; // From auth middleware
+    const socioId = req.user.id;
 
     try {
-        // Validate input
+
         if (!monto || !metodo_pago) {
             return res.status(400).json({ message: 'Monto y método de pago son requeridos' });
         }
 
-        // Insert payment record
+
         const [result] = await db.query(
             `INSERT INTO pagos (socio_id, monto, metodo_pago, concepto, estado, fecha_pago) 
              VALUES (?, ?, ?, ?, 'Pagado', NOW())`,
             [socioId, monto, metodo_pago, concepto || 'Cuota Mensual']
         );
 
-        // Update socio's membership status
+
         await db.query(
             `UPDATE socios SET estado = 'activo' WHERE id = ?`,
             [socioId]
@@ -84,7 +84,7 @@ const createPaymentForUser = async (req, res) => {
     }
 };
 
-// Get payments for authenticated user
+
 const getMyPayments = async (req, res) => {
     const socioId = req.user.id;
 
@@ -107,13 +107,13 @@ const getMyPayments = async (req, res) => {
 
 const PDFDocument = require('pdfkit');
 
-// Generate PDF Receipt
+
 const generateReceiptPDF = async (req, res) => {
     const { id } = req.params;
     const socioId = req.user.id;
 
     try {
-        // Fetch payment details
+
         const [rows] = await db.query(
             'SELECT * FROM pagos WHERE id = ? AND socio_id = ?',
             [id, socioId]
@@ -126,13 +126,13 @@ const generateReceiptPDF = async (req, res) => {
         const pago = rows[0];
         const doc = new PDFDocument();
 
-        // Set response headers
+
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', `attachment; filename=recibo-${pago.id}.pdf`);
 
         doc.pipe(res);
 
-        // PDF Content
+
         doc.fontSize(20).text('Gimnasio - Recibo de Pago', { align: 'center' });
         doc.moveDown();
         doc.fontSize(12).text(`Recibo N°: ${pago.id}`);

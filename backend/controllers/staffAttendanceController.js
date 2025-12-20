@@ -1,14 +1,14 @@
 const db = require('../config/config');
 
-// Registrar entrada del staff
+
 const checkIn = async (req, res) => {
     const { staff_id } = req.body;
 
     try {
-        const hoy = new Date().toISOString().split('T')[0]; // Fecha de hoy
-        const ahora = new Date().toTimeString().split(' ')[0]; // Hora actual
+        const hoy = new Date().toISOString().split('T')[0];
+        const ahora = new Date().toTimeString().split(' ')[0];
 
-        // Verificar si ya registró entrada hoy
+
         const [existing] = await db.query(
             'SELECT * FROM staff_attendance WHERE staff_id = ? AND fecha = ? AND hora_salida IS NULL',
             [staff_id, hoy]
@@ -18,7 +18,7 @@ const checkIn = async (req, res) => {
             return res.status(400).json({ message: 'Ya registraste tu entrada hoy' });
         }
 
-        // Registrar entrada
+
         const [result] = await db.query(
             'INSERT INTO staff_attendance (staff_id, fecha, hora_entrada) VALUES (?, ?, ?)',
             [staff_id, hoy, ahora]
@@ -35,7 +35,7 @@ const checkIn = async (req, res) => {
     }
 };
 
-// Registrar salida del staff
+
 const checkOut = async (req, res) => {
     const { staff_id } = req.body;
 
@@ -43,7 +43,7 @@ const checkOut = async (req, res) => {
         const hoy = new Date().toISOString().split('T')[0];
         const ahora = new Date().toTimeString().split(' ')[0];
 
-        // Buscar entrada sin salida
+
         const [attendance] = await db.query(
             'SELECT * FROM staff_attendance WHERE staff_id = ? AND fecha = ? AND hora_salida IS NULL',
             [staff_id, hoy]
@@ -53,7 +53,7 @@ const checkOut = async (req, res) => {
             return res.status(400).json({ message: 'No hay entrada registrada para hoy' });
         }
 
-        // Registrar salida
+
         await db.query(
             'UPDATE staff_attendance SET hora_salida = ? WHERE id = ?',
             [ahora, attendance[0].id]
@@ -69,7 +69,7 @@ const checkOut = async (req, res) => {
     }
 };
 
-// Obtener asistencia de un staff
+
 const getAttendanceByStaff = async (req, res) => {
     const { id } = req.params;
 
@@ -84,7 +84,7 @@ const getAttendanceByStaff = async (req, res) => {
     }
 };
 
-// Obtener última asistencia de cada staff (para mostrar en la tabla)
+
 const getLatestAttendance = async (req, res) => {
     try {
         const [rows] = await db.query(`

@@ -1,6 +1,6 @@
 const db = require('../config/config');
 
-// Obtener notificaciones activas
+
 exports.getActiveNotifications = async (req, res) => {
     try {
         const today = new Date().toISOString().split('T')[0];
@@ -20,7 +20,7 @@ exports.getActiveNotifications = async (req, res) => {
     }
 };
 
-// Crear notificación (para uso futuro de staff)
+
 exports.createNotification = async (req, res) => {
     const { titulo, mensaje, tipo, fecha_expiracion } = req.body;
 

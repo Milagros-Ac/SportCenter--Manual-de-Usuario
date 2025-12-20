@@ -1,5 +1,5 @@
 async function performCheckIn() {
-    // Note: I need to ensure the HTML has these IDs
+
     const input = document.getElementById('checkin-input');
     const val = input ? input.value.trim() : '';
 
@@ -9,15 +9,10 @@ async function performCheckIn() {
     }
 
     try {
-        // Try to find socio by DNI or ID
-        // Assuming endpoint /socios/:id_or_dni works or we search
-        // The previous code used /socios/:dni
+
         const res = await api.get(`/socios/${val}`);
 
-        if (res) { // Assuming API returns object if found, or throws if 404
-            // Show success modal or toast
-            // Since we don't have a dedicated result area in the new HTML design explicitly for result details 
-            // (except maybe a modal or toast), I'll use SweetAlert
+        if (res) {
             if (typeof Swal !== 'undefined') {
                 Swal.fire({
                     title: '¡Bienvenido!',
@@ -30,8 +25,7 @@ async function performCheckIn() {
                 showToast(`Bienvenido ${res.nombre} ${res.apellido}`, 'success');
             }
 
-            // Log visit (if backend has endpoint)
-            // await api.post('/visitas', { socio_id: res.id });
+
 
             if (input) input.value = '';
         }

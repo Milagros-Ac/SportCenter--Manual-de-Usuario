@@ -1,10 +1,7 @@
 const pool = require('../config/config');
 const jwt = require('jsonwebtoken');
 
-// Secret key para JWT (en producción, usar variable de entorno)
 const JWT_SECRET = process.env.JWT_SECRET || 'gym-secret-key-2024';
-
-// Login para Socios
 exports.loginSocio = async (req, res) => {
     const { email, dni, password } = req.body;
 
@@ -30,12 +27,10 @@ exports.loginSocio = async (req, res) => {
 
         const user = rows[0];
 
-        // NOTA: En producción, usar bcrypt.compare(password, user.password)
         if (password !== user.password) {
             return res.status(401).json({ message: 'Contraseña incorrecta' });
         }
 
-        // Generar JWT real
         const token = jwt.sign(
             {
                 id: user.id,
@@ -64,7 +59,6 @@ exports.loginSocio = async (req, res) => {
     }
 };
 
-// Login para Staff
 exports.loginStaff = async (req, res) => {
     const { email, password } = req.body;
 
@@ -98,7 +92,6 @@ exports.loginStaff = async (req, res) => {
     }
 };
 
-// Registro de Socios
 exports.registerSocio = async (req, res) => {
     const { nombre, apellido, dni, email, password } = req.body;
 
@@ -107,14 +100,11 @@ exports.registerSocio = async (req, res) => {
     }
 
     try {
-        // Verificar si ya existe
         const [existing] = await pool.query('SELECT * FROM socios WHERE email = ? OR dni = ?', [email, dni]);
         if (existing.length > 0) {
             return res.status(409).json({ message: 'El usuario ya existe (Email o DNI duplicado)' });
         }
 
-        // Insertar nuevo usuario
-        // NOTA: En producción, hashear el password antes de guardar
         const [result] = await pool.query(
             'INSERT INTO socios (nombre, apellido, dni, email, password) VALUES (?, ?, ?, ?, ?)',
             [nombre, apellido, dni, email, password]

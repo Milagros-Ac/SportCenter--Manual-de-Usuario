@@ -1,4 +1,4 @@
-// Inventory & Equipment Logic
+
 
 async function loadInventory() {
     const listContainer = document.getElementById('inventory-list');
@@ -69,7 +69,7 @@ function getStatusColor(status) {
     }
 }
 
-// Modal Functions
+
 function openAddInventoryModal() {
     const modal = document.getElementById('modal-inventory');
     const form = document.getElementById('form-inventory');
@@ -87,12 +87,7 @@ function openAddInventoryModal() {
 
 async function openEditInventoryModal(id) {
     try {
-        // In a real app, we might fetch the single item details here
-        // For now, we'll try to find it in the DOM or re-fetch list if needed
-        // But better to fetch from API to get latest state
-        // Since we don't have a get-by-id endpoint explicitly in the list I saw, 
-        // I'll assume we can filter from the list or add a get endpoint.
-        // Let's try to fetch all and find it for now to be safe with existing routes
+
         const equipment = await api.get('/equipamiento');
         const item = equipment.find(e => e.id == id);
 
@@ -114,7 +109,7 @@ async function openEditInventoryModal(id) {
         document.getElementById('inventory-cantidad').value = item.cantidad;
         document.getElementById('inventory-ubicacion').value = item.ubicacion || '';
 
-        // Date formatting for input type="date"
+
         if (item.ultimo_mantenimiento) {
             const date = new Date(item.ultimo_mantenimiento);
             document.getElementById('inventory-mantenimiento').value = date.toISOString().split('T')[0];
@@ -180,7 +175,7 @@ async function deleteInventoryItem(id) {
     }
 }
 
-// Event Listeners
+
 document.addEventListener('DOMContentLoaded', () => {
     const btnAdd = document.getElementById('btn-add-inventory');
     if (btnAdd) btnAdd.addEventListener('click', openAddInventoryModal);

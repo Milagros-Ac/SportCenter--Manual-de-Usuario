@@ -1,6 +1,6 @@
 const API_URL = 'http://localhost:3000/api';
 
-// Wrapper for fetch to handle common headers and errors could be added here
+
 const api = {
     get: async (endpoint) => {
         try {
@@ -53,7 +53,7 @@ const api = {
                 method: 'DELETE'
             });
             if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-            return await response.json(); // Some delete endpoints might not return JSON
+            return await response.json();
         } catch (error) {
             console.error('API DELETE Error:', error);
             throw error;

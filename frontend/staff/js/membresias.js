@@ -1,17 +1,12 @@
 async function loadMembresias() {
-    // Load active memberships list
+
     const listContainer = document.getElementById('membresias-list');
     if (!listContainer) return;
 
     listContainer.innerHTML = '<p class="text-center text-gray-500">Cargando membresías...</p>';
 
     try {
-        // Assuming we have an endpoint for active memberships or we filter from socios
-        // For now, let's fetch socios and filter those with active membership info if available
-        // Or better, if there is a /membresias endpoint (table exists)
-        // The table 'membresias' exists but it defines TYPES of memberships.
-        // The assignment is in 'socios' table (tipo_membresia, fecha_vencimiento) or 'pagos'.
-        // Let's assume we list socios with their membership status.
+
         const socios = await api.get('/socios');
         const activeMembers = socios.filter(s => s.tipo_membresia && s.estado === 'activo');
 
@@ -44,22 +39,78 @@ function renderMembresias(socios) {
 }
 
 function populateSocioSelects(socios) {
-    const selects = ['membresia-socio', 'pago-socio']; // IDs of selects to populate
 
-    selects.forEach(id => {
-        const select = document.getElementById(id);
-        if (select) {
-            // Keep first option
-            const firstOption = select.options[0];
-            select.innerHTML = '';
-            select.appendChild(firstOption);
+    const selectPago = document.getElementById('pago-socio');
+    if (selectPago) {
+        const firstOption = selectPago.options[0];
+        selectPago.innerHTML = '';
+        selectPago.appendChild(firstOption);
+        socios.forEach(s => {
+            const option = document.createElement('option');
+            option.value = s.id;
+            option.textContent = `${s.nombre} ${s.apellido} (${s.dni})`;
+            selectPago.appendChild(option);
+        });
+    }
 
-            socios.forEach(s => {
-                const option = document.createElement('option');
-                option.value = s.id;
-                option.textContent = `${s.nombre} ${s.apellido} (${s.dni})`;
-                select.appendChild(option);
+
+    setupSocioSearch(socios);
+}
+
+function setupSocioSearch(socios) {
+    const searchInput = document.getElementById('membresia-socio-search');
+    const hiddenInput = document.getElementById('membresia-socio');
+    const resultsDiv = document.getElementById('membresia-socio-results');
+
+    if (!searchInput || !hiddenInput || !resultsDiv) return;
+
+
+    searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        if (query.length < 1) {
+            resultsDiv.classList.add('hidden');
+            return;
+        }
+
+        const filtered = socios.filter(s =>
+            s.nombre.toLowerCase().includes(query) ||
+            s.apellido.toLowerCase().includes(query) ||
+            String(s.dni).includes(query)
+        );
+
+        renderSearchResults(filtered);
+    });
+
+
+    function renderSearchResults(results) {
+        resultsDiv.innerHTML = '';
+        if (results.length === 0) {
+            resultsDiv.innerHTML = '<div class="p-2 text-gray-500 text-sm">No se encontraron socios</div>';
+        } else {
+            results.forEach(s => {
+                const div = document.createElement('div');
+                div.className = 'p-2 hover:bg-gray-100 cursor-pointer text-sm border-b last:border-b-0';
+                div.innerHTML = `<strong>${s.nombre} ${s.apellido}</strong> <span class="text-gray-500">(${s.dni})</span>`;
+                div.addEventListener('click', () => {
+                    selectSocio(s);
+                });
+                resultsDiv.appendChild(div);
             });
+        }
+        resultsDiv.classList.remove('hidden');
+    }
+
+
+    function selectSocio(s) {
+        searchInput.value = `${s.nombre} ${s.apellido}`;
+        hiddenInput.value = s.id;
+        resultsDiv.classList.add('hidden');
+    }
+
+
+    document.addEventListener('click', (e) => {
+        if (!searchInput.contains(e.target) && !resultsDiv.contains(e.target)) {
+            resultsDiv.classList.add('hidden');
         }
     });
 }
@@ -68,7 +119,7 @@ async function handleMembresiaSubmit(event) {
     event.preventDefault();
 
     const socioId = document.getElementById('membresia-socio').value;
-    const tipo = document.getElementById('membresia-tipo').value; // This select needs options too!
+    const tipo = document.getElementById('membresia-tipo').value;
     const fechaInicio = document.getElementById('membresia-fecha-inicio').value;
 
     if (!socioId || !tipo || !fechaInicio) {
@@ -77,12 +128,9 @@ async function handleMembresiaSubmit(event) {
     }
 
     try {
-        // We need to update the socio with the new membership
-        // Or create a payment record? Usually assigning membership involves payment.
-        // For now, let's update socio.
-        // Calculate expiration based on type (assuming 30 days for now)
+
         const fechaFin = new Date(fechaInicio);
-        fechaFin.setDate(fechaFin.getDate() + 30); // Default 30 days
+        fechaFin.setDate(fechaFin.getDate() + 30);
 
         await api.put(`/socios/${socioId}`, {
             tipo_membresia: tipo,
@@ -98,15 +146,15 @@ async function handleMembresiaSubmit(event) {
     }
 }
 
-// Load membership types into select
+
 async function loadMembershipTypes() {
     const select = document.getElementById('membresia-tipo');
     if (!select) return;
 
-    // Hardcoded for now, or fetch from /membresias if endpoint exists
+
     const types = ['Básica', 'Premium', 'VIP', 'Clases'];
 
-    // Keep first option
+
     const firstOption = select.options[0];
     select.innerHTML = '';
     select.appendChild(firstOption);

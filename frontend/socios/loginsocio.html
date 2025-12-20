@@ -166,13 +166,13 @@
         </form>
 
         <script>
-            // Manejar el submit del formulario y llamar a la API
+
             document.getElementById('login-form').addEventListener('submit', async function (e) {
                 e.preventDefault();
                 const usuario = document.getElementById('usuario').value.trim();
                 const password = document.getElementById('password').value;
 
-                // Detectar si es email o dni
+
                 let body = { password };
                 if (/^\d{6,}$/.test(usuario)) body.dni = usuario;
                 else body.email = usuario;

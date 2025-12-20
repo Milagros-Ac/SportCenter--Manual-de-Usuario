@@ -1,6 +1,6 @@
 const db = require('../config/config');
 
-// Submit a rating for a class
+
 exports.submitRating = async (req, res) => {
     const { classId, rating, comment } = req.body;
     const userId = req.user.id;
@@ -14,9 +14,7 @@ exports.submitRating = async (req, res) => {
     }
 
     try {
-        // Verify user attended the class (optional but recommended)
-        // For now, we assume frontend checks this or we trust the request if authenticated
-        // A robust check would be: SELECT * FROM asistencias WHERE socio_id = ? AND clase_id = ?
+
 
         const [result] = await db.query(
             'INSERT INTO class_ratings (class_id, user_id, rating, comment) VALUES (?, ?, ?, ?)',
@@ -30,7 +28,7 @@ exports.submitRating = async (req, res) => {
     }
 };
 
-// Get ratings for a class (optional, for future use)
+
 exports.getClassRatings = async (req, res) => {
     const { classId } = req.params;
     try {

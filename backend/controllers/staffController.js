@@ -33,7 +33,7 @@ const getAllStaff = async (req, res) => {
 const createStaff = async (req, res) => {
     const { nombre, email, password, rol } = req.body;
     try {
-        // En producción, hashear password aquí
+
         const [result] = await db.query(
             'INSERT INTO staff (nombre, email, password, rol) VALUES (?, ?, ?, ?)',
             [nombre, email, password, rol || 'staff']
@@ -44,7 +44,7 @@ const createStaff = async (req, res) => {
     }
 };
 
-// Eliminar staff
+
 const deleteStaff = async (req, res) => {
     const { id } = req.params;
     try {

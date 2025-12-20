@@ -1,13 +1,12 @@
-// === MÓDULO DE FINANZAS ===
-let allPayments = []; // Variable global para almacenar todos los pagos
-let filteredPayments = []; // Pagos filtrados
+let allPayments = [];
+let filteredPayments = [];
 
-// Cargar todos los pagos desde la API
+
 async function fetchPayments() {
     const tbody = document.getElementById('payments-table-body');
     if (!tbody) return;
 
-    // Mostrar loading
+
     tbody.innerHTML = `
         <tr>
             <td colspan="6" class="px-6 py-4 text-center text-gray-500">
@@ -22,7 +21,7 @@ async function fetchPayments() {
         const res = await fetch(`${API_URL}/pagos`);
         if (res.ok) {
             allPayments = await res.json();
-            filteredPayments = [...allPayments]; // Inicialmente mostrar todos
+            filteredPayments = [...allPayments];
             renderPayments(filteredPayments);
             calculateFinancials(filteredPayments);
         } else {
@@ -50,7 +49,7 @@ async function fetchPayments() {
     }
 }
 
-// Renderizar pagos en la tabla
+
 function renderPayments(payments) {
     const tbody = document.getElementById('payments-table-body');
     if (!tbody) return;
@@ -72,7 +71,7 @@ function renderPayments(payments) {
         const fecha = new Date(pago.fecha).toLocaleDateString('es-AR');
         const monto = `$${parseFloat(pago.monto || 0).toFixed(2)}`;
 
-        // Determinar badge de estado
+
         let estadoBadge = '';
         if (pago.estado === 'completado' || pago.estado === 'pagado') {
             estadoBadge = '<span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Pagado</span>';
@@ -97,7 +96,7 @@ function renderPayments(payments) {
     if (window.lucide) lucide.createIcons();
 }
 
-// Calcular métricas financieras
+
 function calculateFinancials(payments) {
     let totalIncome = 0;
     let totalPending = 0;
@@ -112,7 +111,7 @@ function calculateFinancials(payments) {
         }
     });
 
-    // Actualizar UI
+
     const incomeEl = document.getElementById('total-income');
     const pendingEl = document.getElementById('total-pending');
     const countEl = document.getElementById('total-count');
@@ -122,14 +121,14 @@ function calculateFinancials(payments) {
     if (countEl) countEl.textContent = totalCount;
 }
 
-// Filtrar pagos por mes y año
+
 function filterPayments() {
     const monthFilter = document.getElementById('finance-month-filter')?.value;
     const yearFilter = document.getElementById('finance-year-filter')?.value;
 
     filteredPayments = allPayments.filter(pago => {
         const pagoDate = new Date(pago.fecha);
-        const pagoMonth = pagoDate.getMonth() + 1; // 1-12
+        const pagoMonth = pagoDate.getMonth() + 1;
         const pagoYear = pagoDate.getFullYear();
 
         let matchMonth = true;
@@ -151,7 +150,7 @@ function filterPayments() {
     showToast(`Filtros aplicados: ${filteredPayments.length} transacciones encontradas`, 'success');
 }
 
-// Exportar a PDF (usando window.print)
+
 function exportToPDF() {
     showToast('Abriendo vista de impresión...', 'info');
     setTimeout(() => {
@@ -159,14 +158,14 @@ function exportToPDF() {
     }, 500);
 }
 
-// Exportar a Excel (CSV simple)
+
 function exportToExcel() {
     if (filteredPayments.length === 0) {
         showToast('No hay datos para exportar', 'error');
         return;
     }
 
-    // Crear CSV
+
     let csv = 'Fecha,Socio,Concepto,Monto,Método,Estado\n';
 
     filteredPayments.forEach(pago => {
@@ -180,7 +179,7 @@ function exportToExcel() {
         csv += `${fecha},${socio},${concepto},${monto},${metodo},${estado}\n`;
     });
 
-    // Descargar archivo
+
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);

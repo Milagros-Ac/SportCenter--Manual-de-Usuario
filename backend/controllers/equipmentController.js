@@ -1,6 +1,6 @@
 const db = require('../config/db');
 
-// Obtener todo el equipamiento
+
 const getAllEquipment = async (req, res) => {
     try {
         const [rows] = await db.query('SELECT * FROM equipamiento ORDER BY nombre ASC');
@@ -11,7 +11,7 @@ const getAllEquipment = async (req, res) => {
     }
 };
 
-// Crear nuevo equipo
+
 const createEquipment = async (req, res) => {
     const { nombre, categoria, estado, cantidad, ubicacion, fecha_adquisicion, ultimo_mantenimiento, proximo_mantenimiento } = req.body;
 
@@ -31,7 +31,7 @@ const createEquipment = async (req, res) => {
     }
 };
 
-// Actualizar equipo
+
 const updateEquipment = async (req, res) => {
     const { id } = req.params;
     const { nombre, categoria, estado, cantidad, ubicacion, fecha_adquisicion, ultimo_mantenimiento, proximo_mantenimiento } = req.body;
@@ -53,7 +53,7 @@ const updateEquipment = async (req, res) => {
     }
 };
 
-// Eliminar equipo
+
 const deleteEquipment = async (req, res) => {
     const { id } = req.params;
 

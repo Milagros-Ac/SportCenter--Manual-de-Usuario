@@ -6,14 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SPORT CENTER ADMIN - Sistema de Gestión Completo</title>
 
-    <!-- Estilos propios -->
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/ux-improvements.css" />
 
-    <!-- Tailwind (CDN) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Bibliotecas -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -50,27 +47,20 @@
                     </div>
                 </div>
 
-                <div id="global-search-results"
-                    class="hidden absolute top-full left-0 right-0 mt-2 bg-white rounded-lg shadow-xl z-50 max-h-96 overflow-y-auto">
-                    <!-- Resultados se inyectarán por JS -->
-                </div>
-            </div>
 
-            <!-- Información de Usuario y Salir -->
-            <div class="flex items-center space-x-3 sm:space-x-4">
-                <p class="text-white text-sm hidden sm:block">Hola, Administrador</p>
-                <button id="btn-logout"
-                    class="bg-transparent text-white border border-white px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-[#ff4500] hover:border-[#ff4500]">
-                    <i data-lucide="log-out" class="w-4 h-4 inline-block align-middle mr-1"></i>
-                    Salir
-                </button>
-            </div>
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <p class="text-white text-sm hidden sm:block">Hola, Administrador</p>
+                    <button id="btn-logout"
+                        class="bg-transparent text-white border border-white px-3 py-1 sm:px-4 sm:py-2 rounded-lg text-sm font-medium transition duration-300 hover:text-[#ff4500] hover:border-[#ff4500]">
+                        <i data-lucide="log-out" class="w-4 h-4 inline-block align-middle mr-1"></i>
+                        Salir
+                    </button>
+                </div>
         </nav>
     </header>
 
     <div class="dashboard-container flex pt-[65px]">
 
-        <!-- Sidebar de Navegación -->
         <aside id="sidebar"
             class="sidebar-bg w-[250px] pt-4 md:w-[250px] transition-transform duration-300 ease-in-out md:sticky md:top-[65px] md:h-[calc(100vh-65px)] md:translate-x-0 z-30 transform -translate-x-full">
             <nav class="sidebar-nav list-none p-0" id="nav-list" aria-label="Navegación principal">
@@ -102,10 +92,6 @@
                     <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
                     Ajustes
                 </a>
-                <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="manual">
-                    <i data-lucide="book-open" class="w-5 h-5 mr-3"></i>
-                    Manual de Usuario
-                </a>
                 <a href="#" class="nav-link flex items-center p-3 text-sm rounded-none" data-view="inventory">
                     <i data-lucide="box" class="w-5 h-5 mr-3"></i>
                     Inventario
@@ -120,8 +106,8 @@
                 <div class="bg-gray-800 rounded-lg p-3 text-center">
                     <p class="text-[10px] font-bold text-gray-400 mb-2 uppercase">Manual de Usuario</p>
                     <div id="qrcode-manual-staff" class="flex justify-center mb-2 bg-white p-1 rounded"></div>
-                    <a href="https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md" target="_blank"
-                        class="text-[10px] text-[#ff4500] hover:underline">Ver en GitHub</a>
+                    <a href="https://github.com/Milagros-Ac/SportCenter--Manual-de-Usuario/blob/main/MANUAL_USUARIO.md"
+                        target="_blank" class="text-[10px] text-[#ff4500] hover:underline">Ver en GitHub</a>
                 </div>
             </div>
         </aside>
@@ -129,9 +115,7 @@
         <!-- Contenido Principal Dinámico -->
         <main id="main-content" class="main-content flex-1 space-y-8 p-6">
 
-            <!-- 1. VISTA DASHBOARD (Por defecto) -->
             <section id="view-dashboard" class="space-y-8">
-                <!-- 1.1. CONTROL DE ACCESO (CHECK-IN) -->
                 <div class="content-card p-6 md:p-8 border-t-4 border-[#ff4500]">
                     <h2 class="section-title">CONTROL DE ACCESO (CHECK-IN)</h2>
 
@@ -157,44 +141,47 @@
                             </button>
                         </div>
                     </div>
+
                 </div>
 
-                <!-- 1.2. MÉTRICAS CLAVE (KPIs) -->
+
+
                 <div class="space-y-4">
                     <h2 class="section-title">MÉTRICAS CLAVE</h2>
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
                         <div class="metric-card content-card p-4 md:p-6">
-                            <div class="text-4xl md:text-5xl font-extrabold text-[#ff4500]">452</div>
+                            <div id="kpi-socios-activos" class="text-4xl md:text-5xl font-extrabold text-[#ff4500]">452
+                            </div>
                             <i data-lucide="users" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
                             <p class="text-sm font-medium text-[#888888] uppercase mt-1">SOCIOS ACTIVOS</p>
                         </div>
 
                         <div class="metric-card morosos content-card p-4 md:p-6">
-                            <div class="text-4xl md:text-5xl font-extrabold text-[#e74c3c]">35</div>
+                            <div id="kpi-morosos" class="text-4xl md:text-5xl font-extrabold text-[#e74c3c]">35</div>
                             <i data-lucide="user-x" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
                             <p class="text-sm font-medium text-[#888888] uppercase mt-1">CLIENTES MOROSOS</p>
                         </div>
 
                         <div class="metric-card content-card p-4 md:p-6 border-l-[#2c3e50]">
-                            <div class="text-4xl md:text-5xl font-extrabold text-[#333333]">124</div>
+                            <div id="kpi-reservas" class="text-4xl md:text-5xl font-extrabold text-[#333333]">124</div>
                             <i data-lucide="calendar" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
                             <p class="text-sm font-medium text-[#888888] uppercase mt-1">RESERVAS HOY</p>
                         </div>
 
                         <div class="metric-card nuevos content-card p-4 md:p-6">
-                            <div class="text-4xl md:text-5xl font-extrabold text-[#27ae60]">24</div>
+                            <div id="kpi-nuevos" class="text-4xl md:text-5xl font-extrabold text-[#27ae60]">24</div>
                             <i data-lucide="user-plus" class="w-8 h-8 text-[#888888] my-2 block float-right"></i>
                             <p class="text-sm font-medium text-[#888888] uppercase mt-1">NUEVOS SOCIOS (MES)</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- 1.3. RENDIMIENTO Y OPERACIONES (Gráficos Simulados) -->
                 <div class="space-y-4">
                     <h2 class="section-title">RENDIMIENTO Y OPERACIONES</h2>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
                         <div class="content-card">
-                            <h3 class="text-lg font-semibold mb-4 text-[#333333]">Tendencia de Ingresos Mensuales</h3>
+                            <h3 class="text-lg font-semibold mb-4 text-[#333333]">Tendencia de Ingresos Mensuales
+                            </h3>
                             <div class="chart-mock-area">
                                 <canvas id="chart-income" aria-label="Gráfico de ingresos" role="img"></canvas>
                             </div>
@@ -210,7 +197,6 @@
                 </div>
             </section>
 
-            <!-- 2. VISTA GESTIÓN DE MIEMBROS Y MEMBRESÍAS -->
             <section id="view-members" class="space-y-8 hidden-view" aria-hidden="true">
                 <h2 class="section-title">GESTIÓN DE MIEMBROS Y MEMBRESÍAS</h2>
 
@@ -239,9 +225,15 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-sm font-medium text-gray-700 mb-1">Socio</label>
-                                <select id="membresia-socio" class="w-full border p-2 rounded" required>
-                                    <option value="">Seleccionar socio...</option>
-                                </select>
+                                <div class="relative">
+                                    <input type="text" id="membresia-socio-search"
+                                        placeholder="Buscar por nombre o DNI..." class="w-full border p-2 rounded"
+                                        autocomplete="off" />
+                                    <input type="hidden" id="membresia-socio" required />
+                                    <div id="membresia-socio-results"
+                                        class="absolute z-10 w-full bg-white border border-gray-300 rounded-b shadow-lg max-h-60 overflow-y-auto hidden">
+                                    </div>
+                                </div>
                             </div>
 
                             <div>
@@ -273,7 +265,6 @@
                 </div>
             </section>
 
-            <!-- 3. VISTA GESTIÓN DE CLASES Y HORARIOS -->
             <section id="view-classes" class="space-y-8 hidden-view" aria-hidden="true">
                 <h2 class="section-title">GESTIÓN DE CLASES Y HORARIOS</h2>
 
@@ -428,16 +419,6 @@
                             <label class="block text-sm font-medium text-gray-700 mb-1">Fecha Fin</label>
                             <input type="date" id="report-date-end" class="w-full border p-2 rounded" />
                         </div>
-                        <div class="flex gap-2 w-full md:w-auto">
-                            <button id="btn-filter-reports"
-                                class="btn-primary px-4 py-2 rounded-lg font-bold text-sm flex-1 md:flex-none">
-                                <i data-lucide="filter" class="w-4 h-4 inline mr-1"></i> Filtrar
-                            </button>
-                            <button id="btn-clear-filters"
-                                class="bg-gray-200 text-gray-700 px-4 py-2 rounded-lg font-bold text-sm flex-1 md:flex-none hover:bg-gray-300">
-                                Limpiar
-                            </button>
-                        </div>
                     </div>
                 </div>
 
@@ -487,11 +468,60 @@
                             <i data-lucide="dollar-sign" class="w-4 h-4 mr-2"></i>
                             Generar Reporte PDF
                         </button>
+
+                    </div>
+                </div>
+
+                <div class="space-y-4 mt-6">
+                    <h3 class="text-xl font-semibold text-[#2c3e50]">Accesos Rápidos a Reportes</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Card 1: Asistencia Mensual -->
+                        <div class="content-card">
+                            <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Asistencia Mensual</h3>
+                            <div class="h-64 mb-4">
+                                <canvas id="chart-attendance-month"></canvas>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">Tendencia de asistencia últimos 30 días.
+                            </p>
+                            <button id="btn-report-attendance-month"
+                                class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                                <i data-lucide="file-text" class="w-4 h-4 mr-2"></i>
+                                Generar Reporte PDF
+                            </button>
+                        </div>
+
+                        <!-- Card 2: Ingresos por Membresía -->
+                        <div class="content-card">
+                            <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Ingresos por Membresía
+                            </h3>
+                            <div class="h-64 mb-4">
+                                <canvas id="chart-revenue-membership"></canvas>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">Distribución de ingresos por tipo.</p>
+                            <button id="btn-report-revenue-membership"
+                                class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                                <i data-lucide="table" class="w-4 h-4 mr-2"></i>
+                                Generar Excel (CSV)
+                            </button>
+                        </div>
+
+                        <!-- Card 3: Socios Morosos -->
+                        <div class="content-card">
+                            <h3 class="text-xl font-semibold mb-3 text-[#2c3e50]">Socios Morosos</h3>
+                            <div class="h-64 mb-4">
+                                <canvas id="chart-delinquency-list"></canvas>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-4">Estado de deuda y morosidad.</p>
+                            <button id="btn-report-delinquency-list"
+                                class="btn-primary w-full px-4 py-2 rounded-lg font-bold text-sm">
+                                <i data-lucide="alert-circle" class="w-4 h-4 mr-2"></i>
+                                Generar Reporte PDF
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- 8. VISTA MARKETING & CRM -->
             <section id="view-crm" class="space-y-8 hidden-view" aria-hidden="true">
                 <h2 class="section-title">MARKETING Y CRM</h2>
 
@@ -545,7 +575,8 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-1">Asunto (Solo Email)</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Asunto (Solo
+                                    Email)</label>
                                 <input type="text" id="campaign-subject" class="w-full border p-2 rounded"
                                     placeholder="Asunto del correo" />
                             </div>
@@ -575,54 +606,67 @@
                 </div>
             </section>
 
-            <!-- 9. VISTA AJUSTES -->
+            <!-- 8. VISTA AJUSTES DEL SISTEMA -->
             <section id="view-settings" class="space-y-8 hidden-view" aria-hidden="true">
                 <h2 class="section-title">AJUSTES DEL SISTEMA</h2>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Configuración General -->
+                    <div class="content-card">
+                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Configuración General</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-700">Notificaciones de Pagos Fallidos</p>
+                                    <p class="text-sm text-gray-500">Recibir alerta cuando un pago sea rechazado</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="toggle-notifications-payments" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#ff4500]/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ff4500]">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                <div>
+                                    <p class="font-medium text-gray-700">Recordatorios de Clase</p>
+                                    <p class="text-sm text-gray-500">Enviar recordatorio automático a socios</p>
+                                </div>
+                                <label class="relative inline-flex items-center cursor-pointer">
+                                    <input type="checkbox" id="toggle-notifications-reminders" class="sr-only peer">
+                                    <div
+                                        class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-[#ff4500]/20 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#ff4500]">
+                                    </div>
+                                </label>
+                            </div>
+
+                            <button id="btn-settings-roles"
+                                class="w-full mt-4 btn-primary px-4 py-2 rounded-lg font-bold text-sm">
+                                <i data-lucide="shield" class="w-4 h-4 inline mr-2"></i> Gestionar Roles y Permisos
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Gestión de Planes -->
                     <div class="content-card">
                         <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Gestión de Planes y Servicios</h3>
                         <div class="grid grid-cols-1 gap-2">
-                            <button
-                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Definir
-                                Tipos de Membresía</button>
-                            <button
-                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Definir
-                                Categorías de Clases</button>
+                            <button id="btn-settings-memberships"
+                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border text-left flex justify-between items-center">
+                                <span>Definir Tipos de Membresía</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                            <button id="btn-settings-classes"
+                                class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border text-left flex justify-between items-center">
+                                <span>Definir Categorías de Clases</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
                         </div>
-                    </div>
-
-                    <div class="content-card">
-                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Comunicación y Notificaciones</h3>
-                        <div class="space-y-4">
-                            <div class="flex items-center justify-between p-3 border rounded-lg bg-green-50">
-                                <p class="font-medium">Enviar recordatorios de clase (24h antes)</p>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" class="sr-only peer" checked />
-                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#ff4500]"></div>
-                                </label>
-                            </div>
-
-                            <div class="flex items-center justify-between p-3 border rounded-lg bg-red-50">
-                                <p class="font-medium">Notificación automática por pago fallido</p>
-                                <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" class="sr-only peer" checked />
-                                    <div class="w-11 h-6 bg-gray-200 rounded-full peer-checked:bg-[#ff4500]"></div>
-                                </label>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-card">
-                        <h3 class="text-xl font-semibold mb-4 text-[#2c3e50]">Configuración General</h3>
-                        <button
-                            class="w-full bg-gray-100 text-[#333333] px-4 py-3 rounded-lg font-bold hover:bg-gray-200 border">Gestión
-                            de Roles y Permisos</button>
                     </div>
                 </div>
             </section>
 
-        </main>
     </div>
 
     <!-- Modales -->
@@ -756,13 +800,12 @@
             </form>
         </div>
     </div>
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 
-    <!-- Custom Scripts -->
+
     <script src="./js/utils.js"></script>
     <script src="./js/api.js"></script>
     <script src="./js/validators.js"></script>
@@ -772,12 +815,13 @@
     <script src="./js/dashboard.js"></script>
     <script src="./js/socios.js"></script>
     <script src="./js/clases.js"></script>
-    <script src="./js/staff.js"></script>
-    <script src="./js/finance.js"></script>
+    <script src="./js/entrenadores.js"></script>
+    <script src="./js/pagos.js"></script>
     <script src="./js/reports.js"></script>
+    <script src="./js/membresias.js"></script>
+    <script src="./js/settings.js"></script>
 
     <script>
-        // Initialize Lucide icons
         lucide.createIcons();
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -787,13 +831,11 @@
             function switchView(viewName) {
                 console.log('Switching to view:', viewName);
                 try {
-                    // Ocultar todas las vistas
                     document.querySelectorAll('[id^="view-"]').forEach(view => {
                         view.classList.add('hidden-view');
                         view.setAttribute('aria-hidden', 'true');
                     });
 
-                    // Mostrar la vista solicitada
                     const targetView = document.getElementById(`view-${viewName}`);
                     if (targetView) {
                         targetView.classList.remove('hidden-view');
@@ -802,7 +844,6 @@
                         console.error('View not found:', viewName);
                     }
 
-                    // Actualizar estado de navegación
                     navList.querySelectorAll('a').forEach(link => {
                         link.classList.remove('nav-active');
                         link.classList.add('nav-link');
@@ -812,18 +853,15 @@
                         }
                     });
 
-                    // Cerrar sidebar en móvil
                     if (window.innerWidth < 768 && sidebar.classList.contains('sidebar-open')) {
                         sidebar.classList.remove('sidebar-open');
                         sidebar.classList.add('-translate-x-full');
                     }
 
-                    // Re-render icons
                     if (typeof lucide !== 'undefined' && lucide.createIcons) {
                         lucide.createIcons();
                     }
 
-                    // Cargar datos específicos de la vista
                     try {
                         if (viewName === 'dashboard' && typeof loadDashboardStats === 'function') loadDashboardStats();
                         if (viewName === 'members') {
@@ -836,9 +874,9 @@
                         if (viewName === 'reports' && typeof loadAnalytics === 'function') loadAnalytics();
                         if (viewName === 'inventory' && typeof loadInventory === 'function') loadInventory();
                         if (viewName === 'crm') {
-                            // Default to templates tab
                             if (typeof switchCRMTab === 'function') switchCRMTab('templates');
                         }
+                        if (viewName === 'settings' && typeof loadSettings === 'function') loadSettings();
                     } catch (dataError) {
                         console.error('Error loading data for view:', viewName, dataError);
                     }
@@ -848,7 +886,6 @@
                 }
             }
 
-            // Listener para la navegación lateral
             navList.addEventListener('click', (e) => {
                 const link = e.target.closest('a');
                 if (link) {
@@ -860,7 +897,6 @@
                 }
             });
 
-            // Mobile menu toggle
             const btnMenu = document.getElementById('menu-toggle');
             if (btnMenu) {
                 btnMenu.addEventListener('click', () => {
@@ -869,7 +905,6 @@
                 });
             }
 
-            // Initial load
             switchView('dashboard');
             updateDateTime();
             setInterval(updateDateTime, 60000);
@@ -884,14 +919,14 @@
             }
         }
     </script>
-    <!-- QRCode Logic -->
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const qrContainerStaff = document.getElementById('qrcode-manual-staff');
             if (qrContainerStaff && typeof QRCode !== 'undefined') {
                 new QRCode(qrContainerStaff, {
-                    text: "https://github.com/tu-usuario/tu-repo/blob/main/MANUAL_USUARIO.md",
+                    text: "https://github.com/Milagros-Ac/SportCenter--Manual-de-Usuario/blob/main/MANUAL_USUARIO.md",
                     width: 80,
                     height: 80,
                     colorDark: "#000000",

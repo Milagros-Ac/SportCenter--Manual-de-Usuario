@@ -8,7 +8,7 @@ router.put('/:id', equipamientoController.updateEquipamiento);
 router.delete('/:id', equipamientoController.deleteEquipamiento);
 router.put('/:id/status', equipamientoController.updateStatus);
 
-// Maintenance Routes
+
 router.post('/maintenance/schedule', equipamientoController.scheduleMaintenance);
 router.get('/maintenance/scheduled', equipamientoController.getScheduledMaintenance);
 router.post('/maintenance/complete', equipamientoController.completeMaintenance);
