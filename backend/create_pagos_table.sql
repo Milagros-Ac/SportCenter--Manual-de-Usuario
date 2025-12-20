@@ -1,7 +1,5 @@
--- Verificar y crear tabla pagos en gym_db1
 USE gym_db1;
 
--- Crear tabla pagos si no existe
 CREATE TABLE IF NOT EXISTS pagos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     socio_id INT NOT NULL,
@@ -17,6 +15,6 @@ CREATE TABLE IF NOT EXISTS pagos (
     INDEX idx_fecha (fecha_pago)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Verificar que se creó
+
 SHOW TABLES LIKE 'pagos';
 SELECT 'Tabla pagos creada/verificada exitosamente' AS resultado;

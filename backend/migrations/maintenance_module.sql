@@ -1,7 +1,7 @@
--- Maintenance Module - Database Migration
+
 USE gym_db1;
 
--- Tabla para mantenimiento programado
+
 CREATE TABLE IF NOT EXISTS mantenimiento_programado (
     id INT AUTO_INCREMENT PRIMARY KEY,
     equipo_id INT NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS mantenimiento_programado (
     FOREIGN KEY (equipo_id) REFERENCES equipamiento(id) ON DELETE CASCADE
 );
 
--- Tabla para historial de mantenimiento
+
 CREATE TABLE IF NOT EXISTS mantenimiento_historial (
     id INT AUTO_INCREMENT PRIMARY KEY,
     equipo_id INT NOT NULL,

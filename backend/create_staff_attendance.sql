@@ -1,8 +1,5 @@
--- Agregar sistema de asistencia para staff
 USE gym_db1;
 
--- 1. Agregar campo estado a la tabla staff (si no existe)
--- Usamos un procedimiento para evitar errores si la columna ya existe
 DELIMITER $$
 
 CREATE PROCEDURE AddEstadoColumn()
@@ -16,7 +13,7 @@ DELIMITER ;
 CALL AddEstadoColumn();
 DROP PROCEDURE AddEstadoColumn;
 
--- 2. Crear tabla de asistencia del staff
+
 CREATE TABLE IF NOT EXISTS staff_attendance (
     id INT PRIMARY KEY AUTO_INCREMENT,
     staff_id INT NOT NULL,
@@ -29,7 +26,7 @@ CREATE TABLE IF NOT EXISTS staff_attendance (
     INDEX idx_fecha (fecha)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Verificar estructura
+
 DESCRIBE staff;
 DESCRIBE staff_attendance;
 

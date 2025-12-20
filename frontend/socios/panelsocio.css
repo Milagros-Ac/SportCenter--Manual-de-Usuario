@@ -1,16 +1,15 @@
-/* Estilos personalizados para el panel */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
 
 body {
     font-family: 'Inter', sans-serif;
     background-color: #F9FAFB;
-    /* Fondo principal gris claro */
+
 }
 
-/* Colores Actualizados: Naranja Vibrante y Gris Pizarra */
+
 .main-accent {
     background-color: #F97316;
-    /* Naranja 600 - Energía */
+
 }
 
 .main-accent-text {
@@ -19,14 +18,14 @@ body {
 
 .secondary-accent {
     background-color: #334155;
-    /* Slate 800 - Base profesional */
+
 }
 
 .secondary-accent-text {
     color: #334155;
 }
 
-/* Estilos para el Medidor (Gauge) */
+
 .gauge-container {
     position: relative;
     width: 160px;
@@ -41,7 +40,7 @@ body {
     text-align: center;
 }
 
-/* Animación para la aguja del medidor */
+
 @keyframes rotateNeedle {
     from {
         transform: rotate(-90deg) translate(-50%, -50%);
@@ -51,7 +50,7 @@ body {
         transform: rotate(-45deg) translate(-50%, -50%);
     }
 
-    /* Posición 'Normal' (ejemplo) */
+
 }
 
 .needle-line {
@@ -59,12 +58,12 @@ body {
     animation: rotateNeedle 1.5s ease-out forwards;
 }
 
-/* Estilos para el selector de pagos (Transferencia/Tarjeta) */
+
 .custom-radio:checked+label {
     border-color: #F97316;
-    /* Borde Naranja cuando está seleccionado */
+
     background-color: #FFF7ED;
-    /* Naranja 50 light background */
+
 }
 
 .custom-radio:checked+label .radio-icon {
@@ -80,17 +79,17 @@ body {
     transition: all 0.2s;
 }
 
-/* Dark mode support */
+
 .dark body {
     background-color: #1a202c;
-    /* dark gray */
+
     color: #f7fafc;
-    /* light text */
+
 }
 
 .dark .bg-white {
     background-color: #2d3748;
-    /* darker background for cards */
+
 }
 
 .dark .text-gray-800 {

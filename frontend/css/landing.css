@@ -1,14 +1,14 @@
 :root {
     --color-base: #1c1c1c;
-    /* Negro/Gris Carbón para fondo */
+
     --color-acento: #ff4500;
-    /* Naranja/Rojo Vibrante para CTAs */
+
     --color-texto: #ffffff;
-    /* Texto Blanco */
+
     --color-secundario: #a9a9a9;
-    /* Gris para texto menos importante */
+
     --color-card-bg: #2a2a2a;
-    /* Fondo de Tarjeta */
+
     --font-principal: 'Montserrat', sans-serif;
     --font-secundaria: 'Roboto', sans-serif;
 }
@@ -32,7 +32,6 @@ a {
     text-decoration: none;
 }
 
-/* -------------------- NAV BAR -------------------- */
 header {
     background-color: rgba(28, 28, 28, 0.95);
     position: fixed;
@@ -109,7 +108,7 @@ nav {
     color: var(--color-base);
 }
 
-/* -------------------- SECCIONES GENERALES -------------------- */
+
 section {
     padding: 80px 5%;
     max-width: 1200px;
@@ -125,7 +124,7 @@ h2 {
     text-transform: uppercase;
 }
 
-/* -------------------- HERO / CARRUSEL (DYNAMIC) -------------------- */
+
 .hero {
     height: 85vh;
     display: flex;
@@ -194,7 +193,7 @@ h2 {
     background-color: #e63900;
 }
 
-/* -------------------- SECCIÓN SERVICIOS -------------------- */
+
 .servicios-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -255,7 +254,7 @@ h2 {
     background-color: #e63900;
 }
 
-/* Estilo específico para Clase Personalizada */
+
 .personalizada-card {
     grid-column: 1 / -1;
     background-color: #383838;
@@ -293,7 +292,7 @@ h2 {
     background-color: #ccc;
 }
 
-/* -------------------- FOOTER -------------------- */
+
 footer {
     background-color: #111;
     padding: 50px 5%;
@@ -348,7 +347,7 @@ footer {
     font-size: 0.9em;
 }
 
-/* -------------------- HORARIOS -------------------- */
+
 .horarios-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -473,7 +472,7 @@ footer {
     color: var(--color-secundario);
 }
 
-/* -------------------- Responsive Design -------------------- */
+
 @media (max-width: 768px) {
     .nav-links {
         display: none;

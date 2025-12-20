@@ -1,4 +1,3 @@
--- Tabla para almacenar mensajes del CRM
 CREATE TABLE IF NOT EXISTS crm_messages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     canal VARCHAR(50) NOT NULL COMMENT 'email, sms, whatsapp',

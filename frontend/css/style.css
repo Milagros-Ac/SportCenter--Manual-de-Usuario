@@ -5,19 +5,19 @@
         }
 
         body {
-            font-family: 'Inter', sans-serif; /* Usamos Inter como estándar */
+            font-family: 'Inter', sans-serif;
             background-color: #f4f4f4;
             color: #333333;
             line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* Estilos de la barra superior */
+
         .header-bg {
             background-color: #2c3e50;
         }
-        
-        /* Estilos del Sidebar */
+
+
         .sidebar-bg {
             background-color: #2c3e50;
             box-shadow: 2px 0 5px rgba(0, 0, 0, 0.2);
@@ -28,7 +28,7 @@
             z-index: 990;
         }
 
-        /* Estilos de Navegación */
+
         .nav-link {
             transition: background-color 0.3s, color 0.3s;
             color: #ffffff;
@@ -36,11 +36,11 @@
         }
 
         .nav-link:hover {
-            background-color: #ff450080; /* Opacidad al pasar el mouse */
+            background-color: #ff450080;
         }
 
         .nav-active {
-            background-color: #ff4500; /* Color de acento */
+            background-color: #ff4500;
             color: #333333;
             font-weight: bold;
         }
@@ -49,15 +49,17 @@
             color: #333333;
         }
 
-        /* Contenido principal y responsive */
+
         .dashboard-container {
             padding-top: 65px;
         }
+
         .main-content {
             flex-grow: 1;
             margin-left: 250px;
             padding: 30px;
         }
+
         @media (max-width: 767px) {
             .sidebar-bg {
                 width: 250px;
@@ -66,27 +68,29 @@
                 transform: translateX(-100%);
                 transition: transform 0.3s ease-in-out;
             }
+
             .sidebar-open {
                 transform: translateX(0);
             }
+
             .main-content {
                 margin-left: 0;
                 padding: 20px;
             }
         }
-        
-        /* Estilos de Títulos de Sección */
+
+
         .section-title {
             font-size: 2em;
             margin-bottom: 25px;
             text-align: left;
             color: #333333;
             text-transform: uppercase;
-            border-bottom: 2px solid #ff4500; /* Color de acento */
+            border-bottom: 2px solid #ff4500;
             padding-bottom: 10px;
         }
 
-        /* Estilos de Tarjetas */
+
         .content-card {
             background-color: #ffffff;
             padding: 30px;
@@ -94,22 +98,24 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
             border: 1px solid #ddd;
         }
+
         .btn-primary {
             background-color: #ff4500;
             color: #ffffff;
             transition: background-color 0.3s;
         }
+
         .btn-primary:hover {
             background-color: #e63900;
         }
 
-        /* Estilo para ocultar vistas (manejo de SPA con JS) */
+
         .hidden-view {
             display: none !important;
         }
-        
-        /* Estilo Específico para el Campo de DNI */
+
+
         .dni-input-highlight {
-            border-color: #ff4500; /* Borde naranja acento */
-            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5); /* Sombra brillante */
+            border-color: #ff4500;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
         }
